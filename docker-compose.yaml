@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: apps/webapp/Dockerfile
     ports:
-      - '3000:8080'
+      - "3000:8080"
     env_file:
       - .env
     restart: always
@@ -14,8 +14,3 @@ services:
       - NODE_ENV=production
     networks:
       - supabase
-
-networks:
-  supabase:
-    external: true
-    name: i67cm77h2hwygfb65l69lyvx

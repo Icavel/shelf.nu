@@ -62,9 +62,9 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          title: "Invite not found",
+          title: "Convite não encontrado",
           message:
-            "The invitation you are trying to accept is either not found or expired",
+            "O convite que você está tentando aceitar não foi encontrado ou está expirado.",
           label: "Invite",
         });
       });
@@ -86,7 +86,7 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
   } catch (cause) {
     const reason = makeShelfError(cause);
     throw data(
-      error({ ...reason, title: reason.title || "Accept team invite" }),
+      error({ ...reason, title: reason.title || "Aceitar convite da equipe" }),
       {
         status: reason.status,
       }
@@ -94,7 +94,9 @@ export async function loader({ context, params }: LoaderFunctionArgs) {
   }
 }
 
-export const meta = () => [{ title: appendToMetaTitle("Accept team invite") }];
+export const meta = () => [
+  { title: appendToMetaTitle("Aceitar convite da equipe") },
+];
 
 export async function action({ context, request }: LoaderFunctionArgs) {
   try {
@@ -103,7 +105,7 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       z.object({ token: z.string() }),
       {
         message:
-          "The invitation link doesn't have a token provided. Please try clicking the link in your email again or request a new invite. If the issue persists, feel free to contact support",
+          "O link de convite não possui um token. Por favor, tente clicar no link do seu e-mail novamente ou solicite um novo convite. Se o problema persistir, entre em contato com o suporte.",
       }
     );
 
@@ -121,7 +123,7 @@ export async function action({ context, request }: LoaderFunctionArgs) {
       throw new ShelfError({
         cause: null,
         message:
-          "Something went wrong with updating your invite. Please try again",
+          "Algo deu errado ao atualizar seu convite. Por favor, tente novamente.",
         label: "Invite",
       });
     }
@@ -172,15 +174,15 @@ export async function action({ context, request }: LoaderFunctionArgs) {
     const reason = makeShelfError(cause);
     let titleOverride = null;
     if (cause instanceof Error && cause.name === "JsonWebTokenError") {
-      titleOverride = "Invalid invite token";
+      titleOverride = "Token de convite inválido";
       reason.message =
-        "The invitation link is invalid. Please try clicking the link in your email again or request a new invite. If the issue persists, feel free to contact support";
+        "O link de convite é inválido. Por favor, tente clicar no link do seu e-mail novamente ou solicite um novo convite. Se o problema persistir, entre em contato com o suporte.";
     }
 
     return data(
       error({
         ...reason,
-        title: titleOverride ?? (reason.title || "Accept team invite"),
+        title: titleOverride ?? (reason.title || "Aceitar convite da equipe"),
       }),
       {
         status: reason.status,
@@ -229,15 +231,15 @@ export default function AcceptInvite() {
               ))}
             </p>
             <Button to="/" variant={"secondary"}>
-              Back to home
+              Voltar para o início
             </Button>
           </div>
         ) : (
           <div>
-            <h2>Accept invite</h2>
+            <h2>Aceitar convite</h2>
             <p className="mt-2">
-              <strong>{inviter}</strong> invites you to join Shelf as a member
-              of <strong>{workspace}’s</strong> workspace.
+              <strong>{inviter}</strong> convida você a entrar no Shelf como
+              membro do espaço de trabalho <strong>{workspace}</strong>.
             </p>
             <Form method="post" className="my-3">
               <input
@@ -247,7 +249,7 @@ export default function AcceptInvite() {
               />
 
               <Button type="submit" disabled={disabled || error}>
-                {disabled ? "Validating token..." : "Accept invite"}
+                {disabled ? "Validando token..." : "Aceitar convite"}
               </Button>
             </Form>
           </div>
@@ -255,8 +257,8 @@ export default function AcceptInvite() {
       </div>
       <div className=" mx-4 mt-20 flex flex-col items-center text-center text-gray-600 md:mx-[-200px]">
         <p>
-          If you have any questions or need assistance, please don't hesitate to
-          contact our support team at{" "}
+          Se você tiver alguma dúvida ou precisar de assistência, não hesite em
+          entrar em contato com nossa equipe de suporte em{" "}
           <Button variant={"link-gray"} to={`mailto:${SUPPORT_EMAIL}`}>
             {SUPPORT_EMAIL}
           </Button>

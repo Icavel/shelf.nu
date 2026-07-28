@@ -180,7 +180,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => "Overview",
+  breadcrumb: () => "Visão Geral",
 };
 
 export async function action({ context, request, params }: ActionFunctionArgs) {

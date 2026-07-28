@@ -11,7 +11,7 @@ import { payload, error, getParams } from "~/utils/http.server";
 import { requireAdmin } from "~/utils/roles.server";
 
 export const meta = () => [
-  { title: appendToMetaTitle("Organization members") },
+  { title: appendToMetaTitle("Membros da organização") },
 ];
 
 export const loader = async ({ context, params }: LoaderFunctionArgs) => {
@@ -62,8 +62,8 @@ export default function AdminOrgQrCodes() {
     <>
       <div className="flex justify-between">
         <div className="flex items-end gap-3">
-          <h2>Members</h2>
-          <span>{members.length} total members</span>
+          <h2>Membros</h2>
+          <span>{members.length} membros no total</span>
         </div>
       </div>
       <Table className="mt-5">
@@ -71,16 +71,16 @@ export default function AdminOrgQrCodes() {
           <tr className="font-semibold">
             <th className="border-b p-4 text-left text-gray-600 md:px-6">ID</th>
             <th className="border-b p-4 text-left text-gray-600 md:px-6">
-              Name
+              Nome
             </th>
             <th className="border-b p-4 text-left text-gray-600 md:px-6">
-              Email
+              E-mail
             </th>
             <th className="border-b p-4 text-left text-gray-600 md:px-6">
-              Role
+              Função
             </th>
             <th className="border-b p-4 text-left text-gray-600 md:px-6">
-              Created At
+              Criado em
             </th>
           </tr>
         </thead>

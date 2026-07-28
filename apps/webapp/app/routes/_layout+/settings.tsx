@@ -17,7 +17,7 @@ import {
 import { requirePermission } from "~/utils/roles.server";
 
 export const handle = {
-  breadcrumb: () => <Link to="/settings">Settings</Link>,
+  breadcrumb: () => <Link to="/settings">Configurações</Link>,
 };
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
@@ -32,8 +32,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       action: PermissionAction.read,
     });
 
-    const title = "Settings";
-    const subHeading = "Manage your preferences here.";
+    const title = "Configurações";
+    const subHeading = "Gerencie suas preferências aqui.";
     const header = {
       title,
       subHeading,
@@ -58,11 +58,11 @@ export const shouldRevalidate = () => false;
 export default function SettingsPage() {
   const { _isPersonalOrg } = useLoaderData<typeof loader>();
   let items = [
-    { to: "general", content: "General" },
-    ...(!_isPersonalOrg ? [{ to: "bookings", content: "Bookings" }] : []),
-    ...(!_isPersonalOrg ? [{ to: "emails", content: "Emails" }] : []),
-    { to: "custom-fields", content: "Custom fields" },
-    { to: "team", content: "Team" },
+    { to: "general", content: "Geral" },
+    ...(!_isPersonalOrg ? [{ to: "bookings", content: "Reservas" }] : []),
+    ...(!_isPersonalOrg ? [{ to: "emails", content: "E-mails" }] : []),
+    { to: "custom-fields", content: "Campos personalizados" },
+    { to: "team", content: "Equipe" },
   ];
 
   const { isBaseOrSelfService } = useUserRoleHelper();

@@ -314,15 +314,15 @@ export default function AssetDetailsPage() {
   const { roles } = useUserRoleHelper();
 
   const items = [
-    { to: "overview", content: "Overview" },
-    { to: "activity", content: "Activity" },
-    { to: "bookings", content: "Bookings" },
+    { to: "overview", content: "Visão Geral" },
+    { to: "activity", content: "Atividade" },
+    { to: "bookings", content: "Reservas" },
     ...(userHasPermission({
       roles,
       entity: PermissionEntity.assetReminders,
       action: PermissionAction.read,
     })
-      ? [{ to: "reminders", content: "Reminders" }]
+      ? [{ to: "reminders", content: "Lembretes" }]
       : []),
   ];
 

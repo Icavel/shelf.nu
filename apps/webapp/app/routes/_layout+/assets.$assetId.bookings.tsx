@@ -125,8 +125,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
       title: "Bookings",
     };
     const modelName = {
-      singular: "booking",
-      plural: "bookings",
+      singular: "reserva",
+      plural: "reservas",
     };
 
     return data(

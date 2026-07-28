@@ -39,7 +39,7 @@ export function BookingStatusBadge({
       {shouldShowExtraInfo ? (
         <ExtraInfoTooltip>
           <span className="block whitespace-nowrap lowercase first-letter:uppercase">
-            {status} - subject to review
+            {status} - sujeito a revisão
           </span>
         </ExtraInfoTooltip>
       ) : (
@@ -58,9 +58,9 @@ function ExtraInfoTooltip({ children }: { children: ReactNode }) {
         <TooltipTrigger>{children}</TooltipTrigger>
         <TooltipContent side="top" className="max-w-72">
           <p>
-            Your booking is currently reserved, however the admin can choose to
-            reject or close it at any point of time, if there are conflicts with
-            other bookings.
+            Sua reserva está atualmente reservada, no entanto o administrador
+            pode escolher rejeitar ou fechá-la a qualquer momento, se houver
+            conflitos com outras reservas.
           </p>
         </TooltipContent>
       </Tooltip>

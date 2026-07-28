@@ -145,8 +145,8 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
       ]);
 
     const modelName = {
-      singular: "booking",
-      plural: "bookings",
+      singular: "reserva",
+      plural: "reservas",
     };
 
     return payload({

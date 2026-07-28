@@ -133,8 +133,8 @@ type CommandContext = {
 const NAVIGATION_COMMANDS: QuickCommand[] = [
   {
     id: "assets",
-    label: "Assets",
-    description: "Browse and manage all assets",
+    label: "Ativos",
+    description: "Navegar e gerenciar todos os ativos",
     href: "/assets",
     keywords: ["inventory", "items", "equipment"],
     icon: CompassIcon,
@@ -142,15 +142,15 @@ const NAVIGATION_COMMANDS: QuickCommand[] = [
   {
     id: "kits",
     label: "Kits",
-    description: "Browse and manage asset kits",
+    description: "Navegar e gerenciar kits de ativos",
     href: "/kits",
     keywords: ["packages", "bundles", "collections"],
     icon: PackageIcon,
   },
   {
     id: "bookings",
-    label: "Bookings",
-    description: "View upcoming and past bookings",
+    label: "Reservas",
+    description: "Ver reservas futuras e passadas",
     href: "/bookings",
     keywords: ["reservations", "schedule", "calendar"],
     icon: CalendarIcon,
@@ -159,8 +159,8 @@ const NAVIGATION_COMMANDS: QuickCommand[] = [
   },
   {
     id: "audits",
-    label: "Audits",
-    description: "View and manage inventory audits",
+    label: "Auditorias",
+    description: "Ver e gerenciar auditorias de inventário",
     href: "/audits",
     keywords: ["audits", "audit", "inventory", "check", "verify"],
     icon: ClipboardCheckIcon,
@@ -168,8 +168,8 @@ const NAVIGATION_COMMANDS: QuickCommand[] = [
   },
   {
     id: "team",
-    label: "Team",
-    description: "Manage team members and roles",
+    label: "Equipe",
+    description: "Gerenciar membros da equipe e funções",
     href: "/settings/team/users",
     keywords: ["users", "members", "people"],
     icon: UserPlus2Icon,
@@ -178,8 +178,8 @@ const NAVIGATION_COMMANDS: QuickCommand[] = [
   },
   {
     id: "settings",
-    label: "Settings",
-    description: "Adjust organization preferences",
+    label: "Configurações",
+    description: "Ajustar preferências da organização",
     href: "/settings",
     keywords: ["preferences", "configuration"],
     icon: SettingsIcon,
@@ -187,8 +187,8 @@ const NAVIGATION_COMMANDS: QuickCommand[] = [
   },
   {
     id: "home",
-    label: "Home",
-    description: "See analytics and key metrics",
+    label: "Início",
+    description: "Ver análises e métricas principais",
     href: "/home",
     keywords: ["overview", "analytics", "dashboard"],
     icon: HomeIcon,
@@ -199,8 +199,8 @@ const NAVIGATION_COMMANDS: QuickCommand[] = [
 const ACTION_COMMANDS: QuickAction[] = [
   {
     id: "create-asset",
-    label: "Create asset",
-    description: "Add a new asset to your inventory",
+    label: "Criar ativo",
+    description: "Adicionar um novo ativo ao seu inventário",
     href: "/assets/new",
     keywords: ["new", "asset", "inventory"],
     icon: FilePlus2Icon,
@@ -208,8 +208,8 @@ const ACTION_COMMANDS: QuickAction[] = [
   },
   {
     id: "create-kit",
-    label: "Create kit",
-    description: "Bundle assets into a new kit",
+    label: "Criar kit",
+    description: "Agrupar ativos em um novo kit",
     href: "/kits/new",
     keywords: ["new", "kit", "inventory", "collection"],
     icon: PackageIcon,
@@ -217,8 +217,8 @@ const ACTION_COMMANDS: QuickAction[] = [
   },
   {
     id: "create-booking",
-    label: "Create booking",
-    description: "Reserve assets for a new booking",
+    label: "Criar reserva",
+    description: "Reservar ativos para uma nova reserva",
     href: "/bookings/new",
     keywords: ["book", "reservation", "calendar"],
     icon: CalendarIcon,
@@ -226,8 +226,8 @@ const ACTION_COMMANDS: QuickAction[] = [
   },
   {
     id: "invite-user",
-    label: "Invite user",
-    description: "Send an invite to a teammate",
+    label: "Convidar usuário",
+    description: "Enviar um convite para um colega de equipe",
     href: "/settings/team/invites",
     keywords: ["team", "user", "invite"],
     icon: UserPlus2Icon,
@@ -684,7 +684,7 @@ export function CommandPalette() {
         </CommandEmpty>
 
         {assetMatches.length > 0 ? (
-          <CommandGroup heading="Assets">
+          <CommandGroup heading="Ativos">
             {assetMatches.map((asset) => (
               <CommandItem
                 key={asset.id}
@@ -714,7 +714,7 @@ export function CommandPalette() {
         ) : null}
 
         {auditResults.length > 0 ? (
-          <CommandGroup heading="Audits">
+          <CommandGroup heading="Auditorias">
             {auditResults.map((audit) => (
               <CommandItem
                 key={audit.id}
@@ -765,7 +765,7 @@ export function CommandPalette() {
         ) : null}
 
         {bookingResults.length > 0 ? (
-          <CommandGroup heading="Bookings">
+          <CommandGroup heading="Reservas">
             {bookingResults.map((booking) => (
               <CommandItem
                 key={booking.id}

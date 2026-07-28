@@ -67,12 +67,12 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       });
 
     const header: HeaderData = {
-      title: `Settings - ${organization.name}`,
+      title: `Configurações - ${organization.name}`,
     };
 
     const modelName = {
-      singular: "user",
-      plural: "users",
+      singular: "usuário",
+      plural: "usuários",
     };
 
     return {
@@ -86,10 +86,10 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       modelName,
       hasActiveFilters,
       organization,
-      searchFieldLabel: "Search by name or email",
+      searchFieldLabel: "Buscar por nome ou email",
       searchFieldTooltip: {
-        title: "Search team members",
-        text: "Search team members by first name, last name, or email address.",
+        title: "Buscar membros da equipe",
+        text: "Buscar membros da equipe pelo primeiro nome, sobrenome ou endereço de email.",
       },
     };
   } catch (cause) {
@@ -123,7 +123,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 
 export const handle = {
   name: "settings.team.users",
-  breadcrumb: () => <Link to="/settings/team">Team</Link>,
+  breadcrumb: () => <Link to="/settings/team">Equipe</Link>,
 };
 
 export default function UserTeamSetting() {
@@ -148,14 +148,14 @@ export default function UserTeamSetting() {
       <ContextualModal />
 
       <p className="mb-6 text-xs text-gray-600">
-        Users by default have a mail registered in shelf and can get reminders,
-        log in or perform other actions. Read more about our{" "}
+        Usuários por padrão têm um email registrado no shelf e podem receber
+        lembretes, fazer login ou realizar outras ações. Leia mais sobre nossas{" "}
         <Link
           to="https://www.shelf.nu/knowledge-base/user-roles-and-their-permissions"
           target="_blank"
           className="underline"
         >
-          permissions here
+          permissões aqui
         </Link>
         .
       </p>
@@ -171,7 +171,7 @@ export default function UserTeamSetting() {
                   className="mt-2 w-full md:mt-0 md:w-max"
                   variant="primary"
                 >
-                  <span className="whitespace-nowrap">Invite a user</span>
+                  <span className="whitespace-nowrap">Convidar um usuário</span>
                 </Button>
               }
             />
@@ -181,21 +181,21 @@ export default function UserTeamSetting() {
         <List
           className="overflow-x-visible md:overflow-x-auto"
           customEmptyStateContent={{
-            title: "No team members yet",
-            text: "Invite team members to collaborate on asset management within your workspace.",
+            title: "Nenhum membro da equipe ainda",
+            text: "Convide membros da equipe para colaborar na gestão de ativos dentro do seu espaço de trabalho.",
           }}
           ItemComponent={UserRow}
           headerChildren={
             <>
               <Th>
                 <div className="flex items-center gap-1 [&_svg]:size-[15px]">
-                  Custodies{" "}
-                  <InfoTooltip content="Custodies count includes only direct asset custodies and doesn't count any assets assigned via bookings." />
+                  Responsabilidades{" "}
+                  <InfoTooltip content="A contagem de responsabilidades inclui apenas responsabilidades diretas de ativos e não conta ativos atribuídos através de reservas." />
                 </div>
               </Th>
-              <Th>Role</Th>
+              <Th>Papel</Th>
               <Th>Status</Th>
-              <Th>Actions</Th>
+              <Th>Ações</Th>
             </>
           }
         />

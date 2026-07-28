@@ -17,7 +17,7 @@ import { payload, error, parseData } from "~/utils/http.server";
 import { requireAdmin } from "~/utils/roles.server";
 import { resolveUserDisplayName } from "~/utils/user";
 
-export const meta = () => [{ title: appendToMetaTitle("Updates") }];
+export const meta = () => [{ title: appendToMetaTitle("Atualizações") }];
 
 export const loader = async ({ context }: LoaderFunctionArgs) => {
   const authSession = context.getSession();
@@ -80,14 +80,15 @@ export default function Updates() {
   return (
     <div>
       <div className="flex justify-between">
-        <h2>Updates</h2>
+        <h2>Atualizações</h2>
         <Button variant="primary" to="new">
-          New Update
+          Nova Atualização
         </Button>
       </div>
       <p className="mb-8 text-left">
-        Manage updates that appear in the sidebar for users. Target specific
-        roles or make them visible to all users.
+        Gerencie atualizações que aparecem na barra lateral para usuários.
+        Direcione a funções específicas ou torne-as visíveis para todos os
+        usuários.
       </p>
       <Outlet />
 
@@ -95,15 +96,15 @@ export default function Updates() {
         <Table>
           <thead>
             <Tr className="text-left">
-              <Th>Title</Th>
-              <Th>Content</Th>
+              <Th>Título</Th>
+              <Th>Conteúdo</Th>
               <Th>URL</Th>
-              <Th>Target Roles</Th>
-              <Th>Publish Date</Th>
-              <Th>Analytics</Th>
+              <Th>Funções Alvo</Th>
+              <Th>Data de Publicação</Th>
+              <Th>Análise</Th>
               <Th>Status</Th>
-              <Th>Created By</Th>
-              <Th>Actions</Th>
+              <Th>Criado Por</Th>
+              <Th>Ações</Th>
             </Tr>
           </thead>
           <tbody>
@@ -129,7 +130,7 @@ export default function Updates() {
                       {update.url}
                     </a>
                   ) : (
-                    <span className="text-sm text-gray-400">No URL</span>
+                    <span className="text-sm text-gray-400">Sem URL</span>
                   )}
                 </Td>
                 <Td>{getRoleBadges(update.targetRoles)}</Td>
@@ -137,9 +138,9 @@ export default function Updates() {
                   <DateS date={update.publishDate} />
                 </Td>
                 <Td className="text-sm">
-                  <div>Views: {update.viewCount}</div>
-                  <div>Clicks: {update.clickCount}</div>
-                  <div>Read by: {update._count.userReads}</div>
+                  <div>Visualizações: {update.viewCount}</div>
+                  <div>Cliques: {update.clickCount}</div>
+                  <div>Lido por: {update._count.userReads}</div>
                 </Td>
                 <Td>
                   <fetcher.Form
@@ -176,7 +177,7 @@ export default function Updates() {
                     size="sm"
                     to={`${update.id}/edit`}
                   >
-                    Edit
+                    Editar
                   </Button>
                 </Td>
               </Tr>
@@ -186,9 +187,9 @@ export default function Updates() {
 
         {updates.length === 0 && (
           <div className="py-8 text-center text-gray-500">
-            <p>No updates created yet.</p>
+            <p>Nenhuma atualização criada ainda.</p>
             <Button variant="primary" to="new" className="mt-4">
-              Create your first update
+              Criar sua primeira atualização
             </Button>
           </div>
         )}

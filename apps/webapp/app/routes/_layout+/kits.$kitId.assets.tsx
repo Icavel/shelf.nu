@@ -57,8 +57,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     const header: HeaderData = { title: "Kit assets" };
 
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "ativo",
+      plural: "ativos",
     };
 
     return payload({

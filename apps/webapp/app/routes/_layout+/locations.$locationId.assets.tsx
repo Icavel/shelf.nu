@@ -120,8 +120,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     ]);
 
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "ativo",
+      plural: "ativos",
     };
 
     const totalItems = totalAssetsWithinLocation;

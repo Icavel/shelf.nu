@@ -44,7 +44,7 @@ export interface AuditSelectorProps {
 const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
   audits,
   name,
-  placeholder = "Select an audit",
+  placeholder = "Selecione uma auditoria",
   defaultValue,
   className,
   disabled,
@@ -176,7 +176,7 @@ const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
               <Search className="ml-4 size-4 text-gray-500" />
               <input
                 ref={searchInputRef}
-                placeholder="Search audits..."
+                placeholder="Buscar auditorias..."
                 className="border-0 px-4 py-2 pl-2 text-[14px] focus:border-0 focus:ring-0"
                 value={searchQuery}
                 onChange={handleSearch}
@@ -197,7 +197,7 @@ const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
                     ? `${audit.assignments[0].user.firstName || ""} ${
                         audit.assignments[0].user.lastName || ""
                       }`.trim()
-                    : "Unassigned";
+                    : "Não atribuído";
 
                 return (
                   <div
@@ -219,9 +219,9 @@ const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
                       {audit.name}
                     </div>
                     <div className="mt-1 flex flex-col gap-0.5 text-xs text-gray-600">
-                      <span>Created by: {creatorName}</span>
-                      <span>Assignee: {assigneeName}</span>
-                      <span>Expected assets: {audit.expectedAssetCount}</span>
+                      <span>Criado por: {creatorName}</span>
+                      <span>Responsável: {assigneeName}</span>
+                      <span>Ativos esperados: {audit.expectedAssetCount}</span>
                     </div>
                   </div>
                 );
@@ -229,10 +229,10 @@ const AuditSelector: FunctionComponent<AuditSelectorProps> = ({
             ) : (
               <div className="px-4 py-3 text-sm text-gray-500">
                 {isLoading
-                  ? "Loading audits..."
+                  ? "Carregando auditorias..."
                   : searchQuery
-                  ? "No audits found"
-                  : "No pending audits found"}
+                  ? "Nenhuma auditoria encontrada"
+                  : "Nenhuma auditoria pendente encontrada"}
               </div>
             )}
           </PopoverContent>

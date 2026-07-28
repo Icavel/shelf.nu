@@ -203,10 +203,10 @@ export default function LocationPage() {
   const currentRoute: RouteHandleWithName = matches[matches.length - 1];
 
   const items = [
-    { to: "overview", content: "Overview" },
-    { to: "assets", content: "Assets" },
+    { to: "overview", content: "Visão Geral" },
+    { to: "assets", content: "Ativos" },
     { to: "kits", content: "Kits" },
-    { to: "activity", content: "Activity" },
+    { to: "activity", content: "Atividade" },
   ];
 
   /**

@@ -383,7 +383,7 @@ const AuditPDFContent = ({
                   <div key={img.id} className="border border-gray-300 p-1">
                     <img
                       src={img.thumbnailUrl || img.imageUrl}
-                      alt={img.description || "Audit image"}
+                      alt={img.description || "Imagem da auditoria"}
                       className="h-24 w-full object-cover"
                     />
                     {img.description && (

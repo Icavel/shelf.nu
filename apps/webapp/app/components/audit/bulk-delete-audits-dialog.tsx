@@ -63,8 +63,8 @@ export default function BulkDeleteAuditsDialog() {
       type="delete-audit"
       arrayFieldId="auditIds"
       actionUrl="/api/audits/bulk-actions"
-      title={`Delete ${totalSelected} audits`}
-      description={`Permanently delete ${totalSelected} archived audits? This will remove all scan data, notes, and images. This action cannot be undone.`}
+      title={`Excluir ${totalSelected} auditorias`}
+      description={`Excluir permanentemente ${totalSelected} auditorias arquivadas? Isso removerá todos os dados de escaneamento, notas e imagens. Esta ação não pode ser desfeita.`}
     >
       {({ disabled, fetcherError, handleCloseDialog }) => (
         <>

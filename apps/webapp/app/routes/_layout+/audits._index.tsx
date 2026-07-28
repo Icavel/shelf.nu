@@ -38,9 +38,9 @@ import { requirePermission } from "~/utils/roles.server";
 import { resolveUserDisplayName } from "~/utils/user";
 
 const AUDIT_SORTING_OPTIONS = {
-  name: "Name",
-  createdAt: "Creation Date",
-  dueDate: "Due date",
+  name: "Nome",
+  createdAt: "Data de criação",
+  dueDate: "Data de vencimento",
 } as const;
 
 export async function loader({ context, request }: LoaderFunctionArgs) {
@@ -87,12 +87,12 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalAudits / perPage);
 
     const header: HeaderData = {
-      title: "Audits",
+      title: "Auditorias",
     };
 
     const modelName = {
-      singular: "audit",
-      plural: "audits",
+      singular: "auditoria",
+      plural: "auditorias",
     };
 
     return data(
@@ -107,8 +107,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         modelName,
         isSelfServiceOrBase,
         searchFieldTooltip: {
-          title: "Search audits",
-          text: "Search audits by name or description.",
+          title: "Buscar auditorias",
+          text: "Buscar auditorias por nome ou descrição.",
         },
       }),
       {
@@ -164,17 +164,17 @@ export default function AuditsIndexPage() {
           headerChildren={
             <>
               <Th>Status</Th>
-              <Th>Description</Th>
-              <Th>Created by</Th>
-              <Th>Assignee</Th>
-              <Th className="whitespace-nowrap">Due date</Th>
-              <Th>Created</Th>
-              <Th>Started</Th>
-              <Th>Completed</Th>
-              <Th className="text-right">Expected</Th>
-              <Th className="text-right">Found</Th>
-              <Th className="text-right">Missing</Th>
-              <Th className="text-right">Unexpected</Th>
+              <Th>Descrição</Th>
+              <Th>Criado por</Th>
+              <Th>Responsável</Th>
+              <Th className="whitespace-nowrap">Data de vencimento</Th>
+              <Th>Criado</Th>
+              <Th>Iniciado</Th>
+              <Th>Concluído</Th>
+              <Th className="text-right">Esperado</Th>
+              <Th className="text-right">Encontrado</Th>
+              <Th className="text-right">Ausente</Th>
+              <Th className="text-right">Inesperado</Th>
             </>
           }
         />

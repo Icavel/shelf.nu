@@ -59,11 +59,11 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalLocations / perPage);
 
     const header: HeaderData = {
-      title: "Locations",
+      title: "Localizações",
     };
     const modelName = {
-      singular: "location",
-      plural: "locations",
+      singular: "localização",
+      plural: "localizações",
     };
 
     return data(
@@ -101,10 +101,10 @@ export default function LocationsIndexPage() {
         <Button
           to="new"
           role="link"
-          aria-label={`new location`}
+          aria-label={`nova localização`}
           data-test-id="createNewLocation"
         >
-          New location
+          Nova localização
         </Button>
       </Header>
       <ListContentWrapper>
@@ -114,20 +114,20 @@ export default function LocationsIndexPage() {
             isBaseOrSelfService ? undefined : <BulkActionsDropdown />
           }
           customEmptyStateContent={{
-            title: "No locations yet",
-            text: "Locations help you track where your assets are. Create locations to organize assets by room, building, or site.",
+            title: "Nenhuma localização ainda",
+            text: "Localizações ajudam você a rastrear onde seus ativos estão. Crie localizações para organizar ativos por sala, prédio ou site.",
             newButtonRoute: "/locations/new",
-            newButtonContent: "Create your first location",
+            newButtonContent: "Crie sua primeira localização",
           }}
           ItemComponent={ListItemContent}
           headerChildren={
             <>
-              <Th>Description</Th>
-              <Th>Parent location</Th>
-              <Th className="whitespace-nowrap">Child locations</Th>
-              <Th>Assets</Th>
+              <Th>Descrição</Th>
+              <Th>Localização pai</Th>
+              <Th className="whitespace-nowrap">Localizações filhas</Th>
+              <Th>Ativos</Th>
               <Th>Kits</Th>
-              <Th>Actions</Th>
+              <Th>Ações</Th>
             </>
           }
         />

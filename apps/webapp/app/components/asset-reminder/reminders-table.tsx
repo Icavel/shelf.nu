@@ -21,10 +21,10 @@ type RemindersTableProps = {
 };
 
 export const REMINDERS_SORTING_OPTIONS = {
-  name: "Name",
-  alertDateTime: "Alert Time",
-  createdAt: "Date Created",
-  updatedAt: "Date Updated",
+  name: "Nome",
+  alertDateTime: "Horário do Alerta",
+  createdAt: "Data de Criação",
+  updatedAt: "Data de Atualização",
 } as const;
 
 export default function RemindersTable({
@@ -34,8 +34,8 @@ export default function RemindersTable({
   const { assetId } = useParams<{ assetId: string }>();
 
   const emptyStateTitle = isAssetReminderPage
-    ? "No reminders for this asset"
-    : "No reminders created yet.";
+    ? "Nenhum lembrete para este ativo"
+    : "Nenhum lembrete criado ainda.";
 
   return (
     <ListContentWrapper className="mb-4">
@@ -57,7 +57,7 @@ export default function RemindersTable({
           title: emptyStateTitle,
           text: (
             <p>
-              What are you waiting for? Create your first{" "}
+              O que você está esperando? Crie seu primeiro{" "}
               {isAssetReminderPage ? (
                 <Button
                   type="button"
@@ -66,24 +66,24 @@ export default function RemindersTable({
                     setIsReminderDialogOpen(true);
                   }}
                 >
-                  reminder
+                  lembrete
                 </Button>
               ) : (
-                "reminder"
+                "lembrete"
               )}{" "}
-              now!
+              agora!
             </p>
           ),
         }}
         headerChildren={
           <>
-            <Th>Message</Th>
+            <Th>Mensagem</Th>
             <When truthy={!isAssetReminderPage}>
-              <Td>Asset</Td>
+              <Td>Ativo</Td>
             </When>
-            <Th>Alert Date</Th>
+            <Th>Data do Alerta</Th>
             <Th>Status</Th>
-            <Th>Users</Th>
+            <Th>Usuários</Th>
           </>
         }
         extraItemComponentProps={{ isAssetReminderPage }}
@@ -111,7 +111,7 @@ function ListContent({
 }) {
   const now = new Date();
   const status =
-    now < new Date(item.alertDateTime) ? "Pending" : "Reminder sent";
+    now < new Date(item.alertDateTime) ? "Pendente" : "Lembrete enviado";
 
   return (
     <>
@@ -135,7 +135,7 @@ function ListContent({
       <Td>
         <Badge
           color={
-            status === "Pending" ? colors.yellow["500"] : colors.green["500"]
+            status === "Pendente" ? colors.yellow["500"] : colors.green["500"]
           }
         >
           {status}
@@ -144,7 +144,7 @@ function ListContent({
       <Td>
         <ReminderTeamMembers
           teamMembers={item.teamMembers}
-          isAlreadySent={status === "Reminder sent"}
+          isAlreadySent={status === "Lembrete enviado"}
         />
       </Td>
       <Td>

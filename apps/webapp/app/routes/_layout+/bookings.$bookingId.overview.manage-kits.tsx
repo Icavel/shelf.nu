@@ -594,10 +594,10 @@ export default function AddKitsToBooking() {
           }}
           emptyStateClassName="py-10"
           customEmptyStateContent={{
-            title: "You haven't created any kits yet.",
-            text: "What are you waiting for? Create your first kit now!",
+            title: "Você ainda não criou nenhum kit.",
+            text: "O que você está esperando? Crie seu primeiro kit agora!",
             newButtonRoute: "/kits/new",
-            newButtonContent: "New kit",
+            newButtonContent: "Novo kit",
           }}
           hideFirstHeaderColumn
           bulkActions={<> </>}

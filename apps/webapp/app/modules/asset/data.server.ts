@@ -287,9 +287,9 @@ export async function simpleModeLoader({
       modelName,
       hasActiveFilters,
       canImportAssets: canImportAssets(tierLimit) && canImport,
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: "Buscar ativos",
       searchFieldTooltip: {
-        title: "Search your asset database",
+        title: "Buscar seu banco de dados de ativos",
         text: parseMarkdownToReact(searchFieldTooltipText),
       },
       totalCategories,
@@ -559,9 +559,9 @@ export async function advancedModeLoader({
       modelName,
       hasActiveFilters,
       canImportAssets: canImportAssets(tierLimit) && advCanImport,
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: "Buscar ativos",
       searchFieldTooltip: {
-        title: "Search your asset database",
+        title: "Buscar seu banco de dados de ativos",
         text: parseMarkdownToReact(searchFieldTooltipText),
       },
       filters,

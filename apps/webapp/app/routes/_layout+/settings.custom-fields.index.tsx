@@ -75,8 +75,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       title: "Custom Fields",
     };
     const modelName = {
-      singular: "custom fields",
-      plural: "custom Fields",
+      singular: "campo personalizado",
+      plural: "campos personalizados",
     };
 
     return data(

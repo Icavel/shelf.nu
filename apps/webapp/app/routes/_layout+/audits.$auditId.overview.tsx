@@ -74,7 +74,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => "Overview",
+  breadcrumb: () => "Visão Geral",
 };
 
 export async function loader({ context, request, params }: LoaderFunctionArgs) {
@@ -152,8 +152,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         assetImages,
         ...assetsData,
         modelName: {
-          singular: "asset",
-          plural: "assets",
+          singular: "ativo",
+          plural: "ativos",
         },
       })
     );

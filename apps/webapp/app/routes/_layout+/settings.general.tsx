@@ -109,7 +109,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         .catch((cause) => {
           throw new ShelfError({
             cause,
-            message: "User not found",
+            message: "Usuário não encontrado",
             additionalData: { userId, organizationId },
             label: "Settings",
           });
@@ -125,7 +125,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     ]);
 
     const header: HeaderData = {
-      title: "General",
+      title: "Geral",
     };
 
     const canHideBranding = canHideShelfBranding(tierLimit);
@@ -167,7 +167,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => "General",
+  breadcrumb: () => "Geral",
 };
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => [
@@ -241,7 +241,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (currentOrganization.id !== id) {
           throw new ShelfError({
             cause: null,
-            message: "You are not allowed to edit this organization.",
+            message: "Você não tem permissão para editar esta organização.",
             label: "Organization",
             shouldBeCaptured: false,
           });
@@ -293,8 +293,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
-          message: "Your workspace  has been updated successfully",
+          title: "Espaço de trabalho atualizado",
+          message: "Seu espaço de trabalho foi atualizado com sucesso",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -320,7 +320,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (currentOrganization.id !== id) {
           throw new ShelfError({
             cause: null,
-            message: "You are not allowed to edit this organization.",
+            message: "Você não tem permissão para editar esta organização.",
             label: "Organization",
             shouldBeCaptured: false,
           });
@@ -337,8 +337,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Workspace updated",
-          message: "Your workspace  has been updated successfully",
+          title: "Espaço de trabalho atualizado",
+          message: "Seu espaço de trabalho foi atualizado com sucesso",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -349,8 +349,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (role !== OrganizationRoles.OWNER) {
           throw new ShelfError({
             cause: null,
-            title: "Permission denied",
-            message: "You are not allowed to edit SSO settings.",
+            title: "Permissão negada",
+            message: "Você não tem permissão para editar configurações de SSO.",
             label: "Settings",
           });
         }
@@ -358,7 +358,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (!currentOrganization.enabledSso) {
           throw new ShelfError({
             cause: null,
-            message: "SSO is not enabled for this organization.",
+            message: "SSO não está habilitado para esta organização.",
             label: "Settings",
           });
         }
@@ -377,7 +377,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         if (currentOrganization.id !== id) {
           throw new ShelfError({
             cause: null,
-            message: "You are not allowed to edit this organization.",
+            message: "Você não tem permissão para editar esta organização.",
             label: "Organization",
             shouldBeCaptured: false,
           });
@@ -415,10 +415,10 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Ownership transferred",
-          message: `You have successfully transferred ownership of ${
+          title: "Propriedade transferida",
+          message: `Você transferiu com sucesso a propriedade de ${
             currentOrganization.name
-          } to ${resolveUserDisplayName(newOwner)}`,
+          } para ${resolveUserDisplayName(newOwner)}`,
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -428,7 +428,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
       default: {
         throw new ShelfError({
           cause: null,
-          message: "Invalid action",
+          message: "Ação inválida",
           additionalData: { intent },
           label: "Team",
         });
@@ -459,16 +459,16 @@ export default function GeneralPage() {
       />
 
       <Card className={tw("mb-0")}>
-        <h4 className="text-text-lg font-semibold">Asset backup</h4>
+        <h4 className="text-text-lg font-semibold">Backup de ativos</h4>
         <p className=" text-sm text-gray-600">
-          Download a backup of your assets. If you want to restore a backup,
-          please get in touch with support.
+          Baixe um backup dos seus ativos. Se você quiser restaurar um backup,
+          entre em contato com o suporte.
         </p>
         <p className=" font-italic mb-2 text-sm text-gray-600">
-          IMPORTANT NOTE: QR codes will not be included in the export. Due to
-          the nature of how Shelf's QR codes work, they currently cannot be
-          exported with assets because they have unique ids. <br />
-          Importing a backup will just create a new QR code for each asset.
+          NOTA IMPORTANTE: Códigos QR não serão incluídos na exportação. Devido
+          à natureza de como os códigos QR da Shelf funcionam, eles atualmente
+          não podem ser exportados com os ativos porque têm IDs únicos. <br />
+          Importar um backup criará apenas um novo código QR para cada ativo.
         </p>
         <ExportBackupButton canExportAssets={canExportAssets} />
       </Card>

@@ -56,9 +56,9 @@ export default function Me() {
   });
 
   const TABS: Item[] = [
-    { to: "assets", content: "Assets" },
-    { to: "bookings", content: "Bookings" },
-    ...(canReadNotes ? [{ to: "notes", content: "Notes" }] : []),
+    { to: "assets", content: "Ativos" },
+    { to: "bookings", content: "Reservas" },
+    ...(canReadNotes ? [{ to: "notes", content: "Notas" }] : []),
   ];
 
   return (

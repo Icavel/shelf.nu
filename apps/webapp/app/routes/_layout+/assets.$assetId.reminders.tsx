@@ -43,8 +43,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     const header: HeaderData = { title: "Reminders" };
     const modelName = {
-      singular: "reminder",
-      plural: "reminders",
+      singular: "lembrete",
+      plural: "lembretes",
     };
 
     return payload({

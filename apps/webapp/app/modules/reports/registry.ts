@@ -30,61 +30,61 @@ export const REPORTS: ReportDefinition[] = [
   // -------------------------------------------------------------------------
   {
     id: "booking-compliance",
-    title: "Booking Compliance",
+    title: "Conformidade de Reservas",
     description:
-      "Track booking lifecycle compliance: on-time checkouts, late returns, and overdue items.",
+      "Acompanhe a conformidade do ciclo de vida das reservas: checkouts no prazo, devoluções atrasadas e itens em atraso.",
     category: "bookings",
     icon: "ClipboardCheck",
     enabled: true, // R2 — the first report we're building
     filters: [
       { type: "status", label: "Status", multi: true },
-      { type: "team_member", label: "Custodian", multi: false },
-      { type: "location", label: "Location", multi: false },
+      { type: "team_member", label: "Responsável", multi: false },
+      { type: "location", label: "Localização", multi: false },
     ],
     hasChart: true,
     exportable: true,
   },
   {
     id: "top-booked-assets",
-    title: "Top Booked Assets",
+    title: "Ativos Mais Reservados",
     description:
-      "Identify your most frequently booked assets and their utilization patterns.",
+      "Identifique seus ativos mais frequentemente reservados e seus padrões de utilização.",
     category: "bookings",
     icon: "TrendingUp",
     enabled: true, // R3
     filters: [
-      { type: "category", label: "Category", multi: true },
-      { type: "location", label: "Location", multi: false },
+      { type: "category", label: "Categoria", multi: true },
+      { type: "location", label: "Localização", multi: false },
     ],
     hasChart: true,
     exportable: true,
   },
   {
     id: "monthly-booking-trends",
-    title: "Monthly Booking Trends",
+    title: "Tendências Mensais de Reservas",
     description:
-      "Visualize booking volume trends over time with month-over-month comparisons.",
+      "Visualize as tendências de volume de reservas ao longo do tempo com comparações mês a mês.",
     category: "bookings",
     icon: "BarChart3",
     enabled: true, // R9
     filters: [
-      { type: "category", label: "Category", multi: true },
-      { type: "location", label: "Location", multi: false },
+      { type: "category", label: "Categoria", multi: true },
+      { type: "location", label: "Localização", multi: false },
     ],
     hasChart: true,
     exportable: true, // Monthly breakdown table can be exported
   },
   {
     id: "overdue-items",
-    title: "Overdue Items",
+    title: "Itens em Atraso",
     description:
-      "Live view of all currently overdue bookings requiring immediate attention.",
+      "Visualização em tempo real de todas as reservas atualmente em atraso que requerem atenção imediata.",
     category: "bookings",
     icon: "AlertTriangle",
     enabled: true, // R6
     filters: [
-      { type: "team_member", label: "Custodian", multi: false },
-      { type: "location", label: "Location", multi: false },
+      { type: "team_member", label: "Responsável", multi: false },
+      { type: "location", label: "Localização", multi: false },
     ],
     hasChart: false,
     exportable: true,
@@ -95,15 +95,15 @@ export const REPORTS: ReportDefinition[] = [
   // -------------------------------------------------------------------------
   {
     id: "asset-inventory",
-    title: "Asset Inventory",
+    title: "Inventário de Ativos",
     description:
-      "Complete snapshot of your asset inventory with filtering and export capabilities.",
+      "Instantâneo completo do inventário de ativos com recursos de filtragem e exportação.",
     category: "assets",
     icon: "Package",
     enabled: true, // R1
     filters: [
-      { type: "category", label: "Category", multi: true },
-      { type: "location", label: "Location", multi: true },
+      { type: "category", label: "Categoria", multi: true },
+      { type: "location", label: "Localização", multi: true },
       { type: "status", label: "Status", multi: true },
     ],
     hasChart: false,
@@ -111,54 +111,54 @@ export const REPORTS: ReportDefinition[] = [
   },
   {
     id: "asset-activity",
-    title: "Asset Activity Summary",
+    title: "Resumo de Atividade de Ativos",
     description:
-      "Comprehensive activity history for all assets including changes, custody, and bookings.",
+      "Histórico abrangente de atividades para todos os ativos, incluindo alterações, responsabilidade e reservas.",
     category: "assets",
     icon: "Activity",
     enabled: true, // R7
     filters: [
-      { type: "asset", label: "Asset", multi: false },
-      { type: "category", label: "Category", multi: true },
+      { type: "asset", label: "Ativo", multi: false },
+      { type: "category", label: "Categoria", multi: true },
     ],
     hasChart: true,
     exportable: true,
   },
   {
     id: "asset-utilization",
-    title: "Asset Utilization",
+    title: "Utilização de Ativos",
     description:
-      "Measure how effectively assets are being used based on booking and custody time.",
+      "Meça a eficácia do uso dos ativos com base no tempo de reserva e responsabilidade.",
     category: "assets",
     icon: "PieChart",
     enabled: true, // R8
     filters: [
-      { type: "category", label: "Category", multi: true },
-      { type: "location", label: "Location", multi: false },
+      { type: "category", label: "Categoria", multi: true },
+      { type: "location", label: "Localização", multi: false },
     ],
     hasChart: true,
     exportable: true,
   },
   {
     id: "idle-assets",
-    title: "Idle Assets",
+    title: "Ativos Ociosos",
     description:
-      "Find assets that haven't been booked or checked out recently.",
+      "Encontre ativos que não foram reservados ou retirados recentemente.",
     category: "assets",
     icon: "Clock",
     enabled: true, // R4
     filters: [
-      { type: "category", label: "Category", multi: true },
-      { type: "location", label: "Location", multi: false },
+      { type: "category", label: "Categoria", multi: true },
+      { type: "location", label: "Localização", multi: false },
     ],
     hasChart: false,
     exportable: true,
   },
   {
     id: "distribution",
-    title: "Asset Distribution",
+    title: "Distribuição de Ativos",
     description:
-      "Breakdown of assets by category, location, and status for inventory planning.",
+      "Detalhamento dos ativos por categoria, localização e status para planejamento de inventário.",
     category: "assets",
     icon: "LayoutGrid",
     enabled: true, // R10
@@ -172,15 +172,15 @@ export const REPORTS: ReportDefinition[] = [
   // -------------------------------------------------------------------------
   {
     id: "custody-snapshot",
-    title: "Custody Snapshot",
+    title: "Instantâneo de Responsabilidade",
     description:
-      "Live view of all assets currently in custody and their assigned team members.",
+      "Visualização em tempo real de todos os ativos atualmente sob responsabilidade e seus membros da equipe atribuídos.",
     category: "custody",
     icon: "Users",
     enabled: true, // R5
     filters: [
-      { type: "team_member", label: "Team Member", multi: false },
-      { type: "location", label: "Location", multi: false },
+      { type: "team_member", label: "Membro da Equipe", multi: false },
+      { type: "location", label: "Localização", multi: false },
     ],
     hasChart: false,
     exportable: true,
@@ -231,23 +231,23 @@ export const REPORT_CATEGORIES: Record<
   { label: string; description: string }
 > = {
   overview: {
-    label: "Overview",
-    description: "High-level snapshots and distributions",
+    label: "Visão Geral",
+    description: "Instantâneos de alto nível e distribuições",
   },
   bookings: {
-    label: "Bookings",
-    description: "Booking lifecycle and compliance tracking",
+    label: "Reservas",
+    description: "Acompanhamento do ciclo de vida e conformidade de reservas",
   },
   assets: {
-    label: "Assets",
-    description: "Asset activity, utilization, and inventory",
+    label: "Ativos",
+    description: "Atividade, utilização e inventário de ativos",
   },
   custody: {
-    label: "Custody",
-    description: "Custody assignments and history",
+    label: "Responsabilidade",
+    description: "Atribuições e histórico de responsabilidade",
   },
   audits: {
-    label: "Audits",
-    description: "Audit completion and compliance",
+    label: "Auditorias",
+    description: "Conclusão e conformidade de auditorias",
   },
 };

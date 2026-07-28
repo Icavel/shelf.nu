@@ -73,7 +73,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 ];
 
 export const handle = {
-  breadcrumb: () => "Activity",
+  breadcrumb: () => "Atividade",
 };
 
 export default function LocationActivity() {

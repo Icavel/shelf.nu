@@ -28,7 +28,7 @@ export type AuditContextType = "location" | "kit" | "user";
  * Zod schema for client-side validation of the start audit from context form.
  */
 const StartAuditFromContextFormSchema = z.object({
-  name: z.string().trim().min(1, "Audit name is required"),
+  name: z.string().trim().min(1, "Nome da auditoria é obrigatório"),
   description: z
     .string()
     .max(1000, "Description must be 1000 characters or fewer")
@@ -207,8 +207,8 @@ export function StartAuditFromContextDialog({
               <div className="py-4 pr-6">
                 <Input
                   name={zo.fields.name()}
-                  label="Audit name"
-                  placeholder="Quarterly warehouse audit"
+                  label="Nome da auditoria"
+                  placeholder="Auditoria trimestral do armazém"
                   error={zo.errors.name()?.message}
                   required
                   disabled={isSubmitting}

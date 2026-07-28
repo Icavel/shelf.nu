@@ -274,10 +274,10 @@ export default function ManageLocationKits() {
             updateItem(item);
           }}
           customEmptyStateContent={{
-            title: "You haven't added any kits yet.",
-            text: "What are you waiting for? Create your first kit now!",
+            title: "Você ainda não adicionou nenhum kit.",
+            text: "O que você está esperando? Crie seu primeiro kit agora!",
             newButtonRoute: "/kits/new",
-            newButtonContent: "New kit",
+            newButtonContent: "Novo kit",
           }}
           className="mx-1 flex h-full flex-col justify-start border-0"
           bulkActions={<> </>}

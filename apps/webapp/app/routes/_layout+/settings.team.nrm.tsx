@@ -65,8 +65,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     };
 
     const modelName = {
-      singular: "non-registered member",
-      plural: "non-registered members",
+      singular: "membro não registrado",
+      plural: "membros não registrados",
     };
 
     return payload({
@@ -202,10 +202,10 @@ export default function NrmSettings() {
           className="overflow-x-visible md:overflow-x-auto"
           ItemComponent={TeamMemberRow}
           customEmptyStateContent={{
-            title: "No team members on database",
-            text: "What are you waiting for? Add your first team member now!",
+            title: "Nenhum membro da equipe no banco de dados",
+            text: "O que você está esperando? Adicione seu primeiro membro da equipe agora!",
             newButtonRoute: "add-member",
-            newButtonContent: "Add NRM",
+            newButtonContent: "Adicionar NRM",
           }}
           hideFirstHeaderColumn
           headerChildren={

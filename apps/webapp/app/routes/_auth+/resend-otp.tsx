@@ -25,7 +25,7 @@ export async function action({ request }: ActionFunctionArgs) {
               .string()
               .transform((email) => email.toLowerCase())
               .refine(validEmail, () => ({
-                message: "Please enter a valid email",
+                message: "Por favor, insira um e-mail válido",
               })),
           }),
           { shouldBeCaptured: false }

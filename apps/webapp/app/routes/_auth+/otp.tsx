@@ -48,12 +48,12 @@ export function loader({ context, request }: LoaderFunctionArgs) {
 }
 
 const OtpSchema = z.object({
-  otp: z.string().min(2, "Please enter the code sent to your email"),
+  otp: z.string().min(2, "Por favor, insira o código enviado para seu e-mail"),
   email: z
     .string()
     .transform((email) => email.toLowerCase())
     .refine(validEmail, () => ({
-      message: "Please enter a valid email",
+      message: "Por favor, insira um e-mail válido",
     })),
 });
 
@@ -71,7 +71,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
             error(
               new ShelfError({
                 cause,
-                message: "Invalid request body",
+                message: "Corpo da solicitação inválido",
                 label: "Request validation",
                 shouldBeCaptured: false,
                 status: 400,
@@ -174,7 +174,7 @@ export default function OtpPage() {
       });
     } catch {
       setMessage({
-        message: "Something went wrong. Please try again.",
+        message: "Algo deu errado. Por favor, tente novamente.",
         type: "error",
       });
     }
@@ -190,7 +190,8 @@ export default function OtpPage() {
         });
       } else {
         setMessage({
-          message: "Email sent successfully. Please check your inbox.",
+          message:
+            "E-mail enviado com sucesso. Verifique sua caixa de entrada.",
           type: "success",
         });
       }
@@ -242,9 +243,9 @@ export default function OtpPage() {
             className="mt-6 w-full text-center text-sm font-semibold"
             onClick={handleResendOtp}
           >
-            Did not receive a code?{" "}
+            Não recebeu o código?{" "}
             <span className="text-primary-500">
-              {fetcherDisabled ? "Sending code..." : "Send again"}
+              {fetcherDisabled ? "Enviando código..." : "Enviar novamente"}
             </span>
           </button>
         </div>

@@ -202,8 +202,8 @@ function AdvancedFilter() {
           >
             {/* We use the initial sorts, as we only count the ones returned from the server as those are already active filters */}
             {initialFilters.length > 0
-              ? `Filtered by ${initialFilters.length}`
-              : "Filter"}
+              ? `Filtrado por ${initialFilters.length}`
+              : "Filtrar"}
           </Button>
         </PopoverTrigger>
         <PopoverPortal>
@@ -216,8 +216,8 @@ function AdvancedFilter() {
             <div className="border-b p-4 pb-5">
               {filters.length === 0 ? (
                 <div>
-                  <h5>No filters applied to this view</h5>
-                  <p>Add a column below to filter the view</p>
+                  <h5>Nenhum filtro aplicado a esta visualização</h5>
+                  <p>Adicione uma coluna abaixo para filtrar a visualização</p>
                 </div>
               ) : (
                 <div className="flex flex-col gap-2">
@@ -510,8 +510,8 @@ function AdvancedSorting() {
         >
           {/* We use the initial sorts, as we only count the ones returned from the server as those are already active filters */}
           {initialSorts.length > 0
-            ? `Sorted by ${initialSorts.length}`
-            : "Sort"}
+            ? `Ordenado por ${initialSorts.length}`
+            : "Ordenar"}
         </Button>
       </PopoverTrigger>
       <PopoverPortal>
@@ -524,8 +524,8 @@ function AdvancedSorting() {
           <div className="border-b p-4 pb-5">
             {sorts.length === 0 ? (
               <div>
-                <h5>No sorting applied to this view</h5>
-                <p>Add a column below to sort by</p>
+                <h5>Nenhuma ordenação aplicada a esta visualização</h5>
+                <p>Adicione uma coluna abaixo para ordenar por</p>
               </div>
             ) : (
               <Reorder.Group values={sorts} onReorder={setSorts}>
@@ -538,7 +538,7 @@ function AdvancedSorting() {
                         </div>
                         <div className="mt-[-2px]">
                           <span className="text-gray-500 ">
-                            {index === 0 ? "sort" : "then"} by
+                            {index === 0 ? "ordenar" : "então"} por
                           </span>{" "}
                           {parseColumnName(s.name)}
                         </div>

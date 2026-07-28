@@ -44,8 +44,8 @@ export default function BulkArchiveAuditsDialog() {
       type="archive"
       arrayFieldId="auditIds"
       actionUrl="/api/audits/bulk-actions"
-      title={`Archive (${totalSelected}) audits`}
-      description={`Are you sure you want to archive all (${totalSelected}) audits? Archived audits are hidden from the default list view but can still be found using the status filter. This action cannot be undone.`}
+      title={`Arquivar (${totalSelected}) auditorias`}
+      description={`Tem certeza que deseja arquivar todas as (${totalSelected}) auditorias? Auditorias arquivadas ficam ocultas na visualização padrão da lista, mas ainda podem ser encontradas usando o filtro de status. Esta ação não pode ser desfeita.`}
     >
       {({ disabled, fetcherError, handleCloseDialog }) => (
         <>

@@ -172,8 +172,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     };
 
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "ativo",
+      plural: "ativos",
     };
 
     return payload({
@@ -434,9 +434,9 @@ export default function KitDetails() {
   const kitHasUnavailableAssets = kit.assets.some((a) => !a.availableToBook);
 
   const items = [
-    { to: "assets", content: "Assets" },
-    { to: "overview", content: "Overview" },
-    { to: "bookings", content: "Bookings" },
+    { to: "assets", content: "Ativos" },
+    { to: "overview", content: "Visão Geral" },
+    { to: "bookings", content: "Reservas" },
   ];
 
   const matches = useMatches();

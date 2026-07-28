@@ -57,13 +57,13 @@ import { requirePermission } from "~/utils/roles.server";
 import { resolveUserDisplayName } from "~/utils/user";
 
 export const bookingsSearchFieldTooltipText = `
-Search bookings based on different fields. Separate your keywords by a comma(,) to search with OR condition. Supported fields are: 
-- Name
-- Description
+Buscar reservas com base em diferentes campos. Separe suas palavras-chave por vírgula(,) para buscar com condição OR. Campos suportados são:
+- Nome
+- Descrição
 - Tags
-- Custodian names (first or last name)
-- Asset names
-- Asset barcodes or qr code
+- Nomes de responsáveis (primeiro ou último nome)
+- Nomes de ativos
+- Códigos de barras ou QR de ativos
 `;
 
 export type BookingsIndexLoaderData = typeof loader;
@@ -190,11 +190,11 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(bookingCount / perPage);
 
     const header: HeaderData = {
-      title: "Bookings",
+      title: "Reservas",
     };
     const modelName = {
-      singular: "booking",
-      plural: "bookings",
+      singular: "reserva",
+      plural: "reservas",
     };
 
     return data(
@@ -219,7 +219,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         tags,
         totalTags: tags.length,
         searchFieldTooltip: {
-          title: "Search your bookings",
+          title: "Buscar suas reservas",
           text: parseMarkdownToReact(bookingsSearchFieldTooltipText),
         },
       }),
@@ -243,7 +243,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => [
 
 export const handle = {
   name: "bookings.index",
-  breadcrumb: () => <Link to="/bookings">Bookings</Link>,
+  breadcrumb: () => <Link to="/bookings">Reservas</Link>,
 };
 
 export const shouldRevalidate: ShouldRevalidateFunction = ({
@@ -316,11 +316,11 @@ export default function BookingsIndexPage({
             trigger={
               <Button
                 type="button"
-                aria-label="new booking"
+                aria-label="nova reserva"
                 data-test-id="createNewBooking"
                 prefetch="none"
               >
-                New booking
+                Nova reserva
               </Button>
             }
           />
@@ -336,23 +336,23 @@ export default function BookingsIndexPage({
             )
           }
           customEmptyStateContent={{
-            title: "No bookings yet",
-            text: "Bookings let your team reserve assets for specific dates. Create a booking to schedule equipment checkouts and returns.",
+            title: "Nenhuma reserva ainda",
+            text: "Reservas permitem que sua equipe reserve ativos para datas específicas. Crie uma reserva para agendar saídas e devoluções de equipamentos.",
             newButtonRoute: "/bookings/new",
-            newButtonContent: "Create your first booking",
+            newButtonContent: "Crie sua primeira reserva",
           }}
           ItemComponent={ListBookingsContent}
           headerChildren={
             <>
               <Th />
-              <Th>Assets</Th>
-              <Th>Description</Th>
+              <Th>Ativos</Th>
+              <Th>Descrição</Th>
 
-              <Th>From</Th>
-              <Th>To</Th>
+              <Th>De</Th>
+              <Th>Até</Th>
               <Th>Tags</Th>
-              <Th>Custodian</Th>
-              <Th>Created by</Th>
+              <Th>Responsável</Th>
+              <Th>Criado por</Th>
             </>
           }
           headerExtraContent={
@@ -458,10 +458,10 @@ const ListBookingsContent = ({
       <Td>
         {hasUnavaiableAssets ? (
           <AvailabilityBadge
-            badgeText={"Includes unavailable assets"}
-            tooltipTitle={"Booking includes unavailable assets"}
+            badgeText={"Inclui ativos indisponíveis"}
+            tooltipTitle={"Reserva inclui ativos indisponíveis"}
             tooltipContent={
-              "There are some assets within this booking that are unavailable for reservation because they are checked-out, have custody assigned or are marked as not allowed to book"
+              "Existem alguns ativos nesta reserva que estão indisponíveis para reserva porque estão emprestados, têm responsabilidade atribuída ou estão marcados como não permitidos para reserva"
             }
           />
         ) : null}
@@ -509,7 +509,7 @@ const ListBookingsContent = ({
           items={item.tags}
           idKey="id"
           labelKey="name"
-          emptyMessage={<div className="text-sm text-gray-500">No tags</div>}
+          emptyMessage={<div className="text-sm text-gray-500">Sem tags</div>}
         />
       </Td>
 

@@ -82,8 +82,8 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
     };
 
     const modelName = {
-      singular: "pending invite",
-      plural: "pending invites",
+      singular: "convite pendente",
+      plural: "convites pendentes",
     };
 
     return payload({

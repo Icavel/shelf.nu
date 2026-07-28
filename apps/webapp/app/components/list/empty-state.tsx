@@ -44,17 +44,17 @@ export const EmptyState = ({
 
   const filteredTexts = hasSearch
     ? {
-        title: `No ${plural} found`,
-        p: `Your search for "${search}" did not match any ${plural} in the database.`,
+        title: `Nenhum ${plural} encontrado`,
+        p: `Sua busca por "${search}" não encontrou nenhum ${plural} no banco de dados.`,
       }
     : {
-        title: `No ${plural} found`,
-        p: `No ${plural} match the applied filters. Try adjusting or clearing your filters.`,
+        title: `Nenhum ${plural} encontrado`,
+        p: `Nenhum ${plural} corresponde aos filtros aplicados. Tente ajustar ou limpar seus filtros.`,
       };
 
   const zeroDataTexts = {
-    title: `No ${plural} on database`,
-    p: `What are you waiting for? Create your first ${singular} now!`,
+    title: `Nenhum ${plural} no banco de dados`,
+    p: `O que você está esperando? Crie seu primeiro ${singular} agora!`,
   };
 
   /** Determine which "clear" button to show */
@@ -71,7 +71,7 @@ export const EmptyState = ({
             setSearchParams(() => new URLSearchParams());
           }}
         >
-          Clear All
+          Limpar tudo
         </Button>
       );
     }
@@ -89,7 +89,7 @@ export const EmptyState = ({
             });
           }}
         >
-          Clear Search
+          Limpar busca
         </Button>
       );
     }
@@ -111,7 +111,7 @@ export const EmptyState = ({
           });
         }}
       >
-        Clear Filters
+        Limpar filtros
       </Button>
     );
   })();
@@ -164,7 +164,7 @@ export const EmptyState = ({
               >
                 {customContent?.newButtonContent
                   ? customContent.newButtonContent
-                  : `New ${singular}`}
+                  : `Novo ${singular}`}
               </Button>
             )}
       </div>

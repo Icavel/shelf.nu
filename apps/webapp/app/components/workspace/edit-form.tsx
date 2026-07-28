@@ -42,7 +42,7 @@ export const EditGeneralWorkspaceSettingsFormSchema = (
     id: z.string(),
     name: personalOrg
       ? z.string().optional()
-      : z.string().min(2, "Name is required"),
+      : z.string().min(2, "Nome é obrigatório"),
     logo: z.any().optional(),
     currency: z.custom<Currency>(),
     qrIdDisplayPreference: z.custom<QrIdDisplayPreference>(),
@@ -120,21 +120,21 @@ const WorkspaceGeneralEditForms = ({
     >
       <Card className={tw("my-0", className)}>
         <div className="mb-6">
-          <h3 className="text-text-lg font-semibold">General</h3>
+          <h3 className="text-text-lg font-semibold">Geral</h3>
           <p className="text-sm text-gray-600">
-            Manage general workspace settings.
+            Gerenciar configurações gerais do espaço de trabalho.
           </p>
         </div>
         <input type="hidden" value={organization.id} name="id" />
 
         <FormRow
-          rowLabel={"Name"}
+          rowLabel={"Nome"}
           className="border-b-0 pb-[10px] pt-0"
           required={zodFieldIsRequired(schema.shape.name)}
         >
           <Input
             ref={nameInputRef}
-            label="Name"
+            label="Nome"
             hideLabel
             name={zo.fields.name()}
             disabled={isPersonalWorkspace || disabled}
@@ -147,10 +147,10 @@ const WorkspaceGeneralEditForms = ({
           />
         </FormRow>
 
-        <FormRow rowLabel={"Main image"} className="border-b-0">
+        <FormRow rowLabel={"Imagem principal"} className="border-b-0">
           <div>
             <p className="hidden lg:block">
-              Accepts PNG, JPG, JPEG, or WebP (max.4 MB)
+              Aceita PNG, JPG, JPEG ou WebP (máx. 4 MB)
             </p>
             <Input
               // disabled={disabled}
@@ -158,25 +158,25 @@ const WorkspaceGeneralEditForms = ({
               name="image"
               type="file"
               onChange={validateFile}
-              label={"Main image"}
+              label={"Imagem principal"}
               hideLabel
               error={imageError}
               className="mt-2"
               inputClassName="border-0 shadow-none p-0 rounded-none"
             />
             <p className="mt-2 lg:hidden">
-              Accepts PNG, JPG, JPEG, or WebP (max.4 MB)
+              Aceita PNG, JPG, JPEG ou WebP (máx. 4 MB)
             </p>
           </div>
         </FormRow>
 
         <div>
           <FormRow
-            rowLabel={"Currency"}
+            rowLabel={"Moeda"}
             className={"border-b-0"}
-            subHeading="Choose the currency for your workspace. All ISO 4217 currencies are supported."
+            subHeading="Escolha a moeda para seu espaço de trabalho. Todas as moedas ISO 4217 são suportadas."
           >
-            <InnerLabel hideLg>Currency</InnerLabel>
+            <InnerLabel hideLg>Moeda</InnerLabel>
             <CurrencySelector
               defaultValue={currency || "USD"}
               name={zo.fields.currency()}
@@ -186,16 +186,16 @@ const WorkspaceGeneralEditForms = ({
 
         <div>
           <FormRow
-            rowLabel={"QR Code Display"}
+            rowLabel={"Exibição do código QR"}
             className={"border-b-0"}
             subHeading={
               <p>
-                Choose which identifier is shown on QR code labels. You can
-                display either the QR code ID or the asset's SAM ID.
+                Escolha qual identificador é mostrado nas etiquetas de código
+                QR. Você pode exibir o ID do código QR ou o SAM do ativo.
               </p>
             }
           >
-            <InnerLabel hideLg>QR Code Display</InnerLabel>
+            <InnerLabel hideLg>Exibição do código QR</InnerLabel>
             <QrIdDisplayPreferenceSelector
               name={zo.fields.qrIdDisplayPreference()}
               defaultValue={qrIdDisplayPreference || "QR_ID"}
@@ -204,25 +204,25 @@ const WorkspaceGeneralEditForms = ({
         </div>
 
         <FormRow
-          rowLabel={"Label branding"}
+          rowLabel={"Marca da etiqueta"}
           className={"border-b-0"}
           subHeading={
             canHideShelfBranding ? (
               <p>
-                Control whether the "Powered by Shelf.nu" footer appears on QR
-                and barcode labels.
+                Controlar se o rodapé "Powered by Shelf.nu" aparece nas
+                etiquetas de código QR e código de barras.
               </p>
             ) : (
               <p>
-                This is a premium feature.{" "}
+                Este é um recurso premium.{" "}
                 <Button
                   variant="link"
                   className="inline text-xs"
                   to="/account-details/subscription"
                 >
-                  Upgrade your plan
+                  Atualize seu plano
                 </Button>{" "}
-                to hide Shelf branding on labels.
+                para ocultar a marca da Shelf nas etiquetas.
               </p>
             )
           }
@@ -250,13 +250,14 @@ const WorkspaceGeneralEditForms = ({
                   canHideShelfBranding ? "text-gray-700" : "text-gray-400"
                 )}
               >
-                Display Shelf branding on labels
+                Exibir marca da Shelf nas etiquetas
               </label>
               <p
                 id="showShelfBranding-desc"
                 className="text-[14px] text-gray-600"
               >
-                Toggle Shelf branding on downloadable QR and barcode labels.
+                Alternar marca da Shelf nas etiquetas baixáveis de código QR e
+                código de barras.
               </p>
             </div>
           </div>
@@ -269,7 +270,7 @@ const WorkspaceGeneralEditForms = ({
             value="general"
             name="intent"
           >
-            {disabled ? <Spinner /> : "Save"}
+            {disabled ? <Spinner /> : "Salvar"}
           </Button>
         </div>
       </Card>
@@ -309,22 +310,23 @@ const WorkspacePermissionsEditForm = ({ className }: Props) => {
     <fetcher.Form ref={zo.ref} method="post" className="flex flex-col gap-2">
       <Card className={tw("my-0 w-full", className)}>
         <div className="border-b pb-5">
-          <h3 className="text-text-lg font-semibold">Permissions</h3>
+          <h3 className="text-text-lg font-semibold">Permissões</h3>
           <p className="text-sm text-gray-600">
-            Adjust specific permissions for <b>Self Service</b> and <b>Base</b>{" "}
-            users.
+            Ajustar permissões específicas para usuários <b>Self Service</b> e{" "}
+            <b>Base</b> .
           </p>
         </div>
         <input type="hidden" value={organization.id} name="id" />
 
-        <h4 className="mt-5 text-text-md">Self service users</h4>
+        <h4 className="mt-5 text-text-md">Usuários self-service</h4>
         <FormRow
-          rowLabel={`View custody`}
+          rowLabel={`Ver custódia`}
           subHeading={
             <div>
-              Allow <b>self service</b> users to <b>see</b> custody of assets
-              and kits which are not assigned to them. By default they can only
-              see custodian for assets that they are the custodian of.
+              Permitir que usuários <b>self-service</b> <b>vejam</b> a custódia
+              de ativos e kits que não estão atribuídos a eles. Por padrão, eles
+              só podem ver o responsável pelos ativos dos quais são
+              responsáveis.
             </div>
           }
           className="border-b-0 pb-[10px]"
@@ -341,18 +343,18 @@ const WorkspacePermissionsEditForm = ({ className }: Props) => {
               htmlFor={`selfServiceCustody`}
               className=" hidden text-gray-500"
             >
-              Allow
+              Permitir
             </label>
           </div>
         </FormRow>
 
         <FormRow
-          rowLabel={`View bookings`}
+          rowLabel={`Ver reservas`}
           subHeading={
             <div>
-              Allow <b>self service</b> users to <b>see</b> bookings which are
-              not assigned to them. By default they can only see bookings that
-              they are the custodian of.
+              Permitir que usuários <b>self-service</b> <b>vejam</b> reservas
+              que não estão atribuídas a eles. Por padrão, eles só podem ver
+              reservas das quais são responsáveis.
             </div>
           }
           className="border-b-0 pb-[10px]"
@@ -369,19 +371,19 @@ const WorkspacePermissionsEditForm = ({ className }: Props) => {
               htmlFor={`selfServiceBookings`}
               className=" hidden text-gray-500"
             >
-              Allow
+              Permitir
             </label>
           </div>
         </FormRow>
 
-        <h4 className="border-t pt-5 text-text-md">Base users</h4>
+        <h4 className="border-t pt-5 text-text-md">Usuários base</h4>
         <FormRow
-          rowLabel={`View custody`}
+          rowLabel={`Ver custódia`}
           subHeading={
             <div>
-              Allow <b>base</b> users to <b>see</b> custody of assets and kits
-              which are not assigned to them. By default they can only see
-              custodian for assets that they are the custodian of.
+              Permitir que usuários <b>base</b> <b>vejam</b> a custódia de
+              ativos e kits que não estão atribuídos a eles. Por padrão, eles só
+              podem ver o responsável pelos ativos dos quais são responsáveis.
             </div>
           }
           className="border-b-0 pb-[10px]"
@@ -398,18 +400,18 @@ const WorkspacePermissionsEditForm = ({ className }: Props) => {
               htmlFor={`baseUserCustody`}
               className=" hidden text-gray-500"
             >
-              Allow
+              Permitir
             </label>
           </div>
         </FormRow>
 
         <FormRow
-          rowLabel={`View bookings`}
+          rowLabel={`Ver reservas`}
           subHeading={
             <div>
-              Allow <b>base</b> users to <b>see</b> bookings which are not
-              assigned to them. By default they can only see bookings that they
-              are the custodian of.
+              Permitir que usuários <b>base</b> <b>vejam</b> reservas que não
+              estão atribuídas a eles. Por padrão, eles só podem ver reservas
+              das quais são responsáveis.
             </div>
           }
           className="border-b-0 pb-[10px]"
@@ -426,7 +428,7 @@ const WorkspacePermissionsEditForm = ({ className }: Props) => {
               htmlFor={`baseUserBookings`}
               className=" hidden text-gray-500"
             >
-              Allow
+              Permitir
             </label>
           </div>
         </FormRow>
@@ -438,7 +440,7 @@ const WorkspacePermissionsEditForm = ({ className }: Props) => {
             name="intent"
             value="permissions"
           >
-            {disabled ? <Spinner /> : "Save"}
+            {disabled ? <Spinner /> : "Salvar"}
           </Button>
         </div>
       </Card>
@@ -450,13 +452,13 @@ export const EditWorkspaceSSOSettingsFormSchema = (sso: boolean = false) =>
   z.object({
     id: z.string(),
     selfServiceGroupId: sso
-      ? z.string().min(1, "Self service group id is required")
+      ? z.string().min(1, "ID do grupo self-service é obrigatório")
       : z.string().optional(),
     baseUserGroupId: sso
-      ? z.string().min(1, "Base user group id is required")
+      ? z.string().min(1, "ID do grupo de usuário base é obrigatório")
       : z.string().optional(),
     adminGroupId: sso
-      ? z.string().min(1, "Administrator group id is required")
+      ? z.string().min(1, "ID do grupo de administrador é obrigatório")
       : z.string().optional(),
   });
 
@@ -472,23 +474,24 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
     <fetcher.Form ref={zo.ref} method="post" className="flex flex-col gap-2">
       <Card className={tw("my-0 ", className)}>
         <div className=" border-b pb-5">
-          <h2 className=" text-[18px] font-semibold">SSO details</h2>
+          <h2 className=" text-[18px] font-semibold">Detalhes do SSO</h2>
           <p>
-            This workspace has SSO enabled so you can see your SSO settings.
+            Este espaço de trabalho tem SSO habilitado, então você pode ver suas
+            configurações de SSO.
           </p>
         </div>
         <input type="hidden" value={organization.id} name="id" />
 
         <FormRow
-          rowLabel={"SSO Domain"}
+          rowLabel={"Domínio SSO"}
           className="border-b-0 pb-[10px]"
           subHeading={
-            "The domain that this workspace is linked to. If you want it changed, please contact support."
+            "O domínio ao qual este espaço de trabalho está vinculado. Se você quiser alterá-lo, entre em contato com o suporte."
           }
           required
         >
           <Input
-            label="SSO Domain"
+            label="Domínio SSO"
             hideLabel
             disabled={true}
             className="disabled w-full"
@@ -498,18 +501,18 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
         </FormRow>
 
         <FormRow
-          rowLabel={`Administrator role group id`}
+          rowLabel={`ID do grupo de função de administrador`}
           subHeading={
             <div>
-              Place the Id of the group that should be mapped to the{" "}
-              <b>Administrator</b> role.
+              Coloque o ID do grupo que deve ser mapeado para a função{" "}
+              <b>Administrador</b>.
             </div>
           }
           className="border-b-0 pb-[10px]"
           required
         >
           <Input
-            label={"Administrator role group id"}
+            label={"ID do grupo de função de administrador"}
             hideLabel
             className="w-full"
             name={zo.fields.adminGroupId()}
@@ -520,18 +523,18 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
         </FormRow>
 
         <FormRow
-          rowLabel={`Self service role group id`}
+          rowLabel={`ID do grupo de função de self-service`}
           subHeading={
             <div>
-              Place the Id of the group that should be mapped to the{" "}
-              <b>Self service</b> role.
+              Coloque o ID do grupo que deve ser mapeado para a função{" "}
+              <b>Self-service</b>.
             </div>
           }
           className="border-b-0 pb-[10px]"
           required
         >
           <Input
-            label={"Self service role group id"}
+            label={"ID do grupo de função de self-service"}
             hideLabel
             name={zo.fields.selfServiceGroupId()}
             error={zo.errors.selfServiceGroupId()?.message}
@@ -543,18 +546,18 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
           />
         </FormRow>
         <FormRow
-          rowLabel={`Base user role group id`}
+          rowLabel={`ID do grupo de função de usuário base`}
           subHeading={
             <div>
-              Place the Id of the group that should be mapped to the <b>Base</b>{" "}
-              role.
+              Coloque o ID do grupo que deve ser mapeado para a função{" "}
+              <b>Base</b> .
             </div>
           }
           className="border-b-0 pb-[10px]"
           required
         >
           <Input
-            label={"Base user role group id"}
+            label={"ID do grupo de função de usuário base"}
             hideLabel
             name={zo.fields.baseUserGroupId()}
             error={zo.errors.baseUserGroupId()?.message}
@@ -565,7 +568,7 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
         </FormRow>
         <div className="text-right">
           <Button type="submit" disabled={disabled} name="intent" value="sso">
-            {disabled ? <Spinner /> : "Save"}
+            {disabled ? <Spinner /> : "Salvar"}
           </Button>
         </div>
       </Card>

@@ -344,10 +344,10 @@ export default function LocationKits() {
             </>
           }
           customEmptyStateContent={{
-            title: "You haven't added any kits yet.",
-            text: "What are you waiting for? Add your first kit now!",
+            title: "Você ainda não adicionou nenhum kit.",
+            text: "O que você está esperando? Adicione seu primeiro kit agora!",
             newButtonRoute: "manage-kits",
-            newButtonContent: "Add kit",
+            newButtonContent: "Adicionar kit",
           }}
         />
       </div>

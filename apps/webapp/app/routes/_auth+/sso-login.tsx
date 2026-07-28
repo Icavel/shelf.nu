@@ -33,14 +33,14 @@ const SSOLoginFormSchema = z.object({
     .string()
     .transform((email) => email.toLowerCase())
     .refine(isValidDomain, () => ({
-      message: "Please enter a valid domain name",
+      message: "Por favor, insira um nome de domínio válido",
     })),
   redirectTo: z.string().optional(),
 });
 
 export function loader({ context }: LoaderFunctionArgs) {
-  const title = "Log in with SSO";
-  const subHeading = "Enter your company's domain to login with SSO.";
+  const title = "Entrar com SSO";
+  const subHeading = "Digite o domínio da sua empresa para entrar com SSO.";
   const { disableSSO } = config;
 
   try {
@@ -51,9 +51,9 @@ export function loader({ context }: LoaderFunctionArgs) {
     if (disableSSO) {
       throw new ShelfError({
         cause: null,
-        title: "SSO is disabled",
+        title: "SSO está desativado",
         message:
-          "For more information, please contact your workspace administrator.",
+          "Para mais informações, entre em contato com o administrador do seu espaço de trabalho.",
         label: "User onboarding",
         status: 403,
         shouldBeCaptured: false,
@@ -112,8 +112,8 @@ export default function SSOLogin() {
             <Input
               ref={domainInputRef}
               data-test-id="domain"
-              label="Company domain"
-              placeholder="yourdomain.com"
+              label="Domínio da empresa"
+              placeholder="seudominio.com"
               required
               name={zo.fields.domain()}
               type="text"
@@ -129,7 +129,7 @@ export default function SSOLogin() {
               disabled={disabled}
               width="full"
             >
-              Log In
+              Entrar
             </Button>
           </div>
         </Form>
@@ -137,13 +137,13 @@ export default function SSOLogin() {
           <div className="text-sm text-error-500">{data.error.message}</div>
         )}
         <div>
-          Want to enable SSO for your organization?{" "}
+          Deseja ativar o SSO para sua organização?{" "}
           <Button
             as="a"
             href="mailto:hello@shelf.nu?subject=SSO request"
             variant="link"
           >
-            Contact us
+            Fale conosco
           </Button>
         </div>
       </div>

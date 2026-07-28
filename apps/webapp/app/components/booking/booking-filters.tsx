@@ -14,9 +14,9 @@ import { SortBy } from "../list/filters/sort-by";
 import When from "../when/when";
 
 const BOOKING_SORTING_OPTIONS = {
-  from: "From Date",
-  to: "To Date",
-  name: "Name",
+  from: "Data de início",
+  to: "Data de término",
+  name: "Nome",
 } as const;
 
 type BookingFiltersProps = {
@@ -64,7 +64,8 @@ export default function BookingFilters({
         <DynamicDropdown
           trigger={
             <div className="my-2 flex cursor-pointer items-center gap-2 md:my-0">
-              Custodian <ChevronRight className="hidden rotate-90 md:inline" />
+              Responsável{" "}
+              <ChevronRight className="hidden rotate-90 md:inline" />
             </div>
           }
           model={{
@@ -73,8 +74,8 @@ export default function BookingFilters({
             deletedAt: null,
           }}
           renderItem={(item) => resolveTeamMemberName(item, true)}
-          label="Filter by custodian"
-          placeholder="Search team members"
+          label="Filtrar por responsável"
+          placeholder="Buscar membros da equipe"
           initialDataKey="teamMembers"
           countKey="totalTeamMembers"
         />
@@ -87,12 +88,12 @@ export default function BookingFilters({
           </div>
         }
         model={{ name: "tag", queryKey: "name" }}
-        label="Filter by tag"
+        label="Filtrar por tag"
         initialDataKey="tags"
         countKey="totalTags"
         withoutValueItem={{
           id: "untagged",
-          name: "Without tag",
+          name: "Sem tag",
         }}
       />
     </Filters>

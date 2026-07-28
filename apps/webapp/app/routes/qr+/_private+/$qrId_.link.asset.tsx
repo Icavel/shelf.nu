@@ -127,8 +127,8 @@ export const loader = async ({
       });
     }
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "ativo",
+      plural: "ativos",
     };
 
     return data(
@@ -149,10 +149,10 @@ export const loader = async ({
         perPage,
         totalPages,
         modelName,
-        searchFieldLabel: "Search assets",
+        searchFieldLabel: "Buscar ativos",
         searchFieldTooltip: {
-          title: "Search your asset database",
-          text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",
+          title: "Buscar seu banco de dados de ativos",
+          text: "Buscar ativos com base no nome ou descrição do ativo, categoria, tag, localização, nome do responsável. Simplesmente separe suas palavras-chave por um espaço: 'Laptop lenovo 2020'.",
         },
         totalCategories,
         totalTags,
@@ -307,10 +307,10 @@ export default function QrLinkExisting() {
           /** Clicking on the row will add the current asset to the atom of selected assets */
           navigate={handleSelectAsset}
           customEmptyStateContent={{
-            title: "You haven't added any assets yet.",
-            text: "What are you waiting for? Create your first asset now!",
+            title: "Você ainda não adicionou nenhum ativo.",
+            text: "O que você está esperando? Crie seu primeiro ativo agora!",
             newButtonRoute: `/assets/new?qrId=${qrId}`,
-            newButtonContent: "Create new asset and link",
+            newButtonContent: "Criar novo ativo e vincular",
           }}
           className="h-full border-t-0"
         />

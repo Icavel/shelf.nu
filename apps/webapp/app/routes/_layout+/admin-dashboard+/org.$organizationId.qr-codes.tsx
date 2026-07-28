@@ -13,7 +13,7 @@ import { payload, error, getParams, parseData } from "~/utils/http.server";
 import { requireAdmin } from "~/utils/roles.server";
 
 export const meta = () => [
-  { title: appendToMetaTitle("Organization QR codes") },
+  { title: appendToMetaTitle("Códigos QR da organização") },
 ];
 
 export const loader = async ({ context, params }: LoaderFunctionArgs) => {
@@ -44,11 +44,11 @@ export const loader = async ({ context, params }: LoaderFunctionArgs) => {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          title: "Organization not found",
+          title: "Organização não encontrada",
           message:
-            "The organization you are trying to access does not exist or you do not have permission to access it.",
+            "A organização que você está tentando acessar não existe ou você não tem permissão para acessá-la.",
           additionalData: { userId, params },
-          label: "Admin dashboard",
+          label: "Dashboard",
         });
       });
 
@@ -97,15 +97,15 @@ export const action = async ({
           amount,
         });
 
-        return payload({ message: "Generated Orphaned QR codes" });
+        return payload({ message: "Códigos QR órfãos gerados" });
       }
       default:
         throw new ShelfError({
           cause: null,
-          title: "Invalid intent",
-          message: "The intent provided is not valid",
+          title: "Intent inválido",
+          message: "O intent fornecido não é válido",
           additionalData: { intent },
-          label: "Admin dashboard",
+          label: "Dashboard",
         });
     }
   } catch (cause) {
@@ -149,10 +149,10 @@ export default function AdminOrgQrCodes() {
     <>
       <div className="flex justify-between">
         <div className="flex items-end gap-3">
-          <h2>QR Codes</h2>
+          <h2>Códigos QR</h2>
           <span>
-            {organization?.qrCodes.length} total codes ({unlinkedCodes.length}{" "}
-            unlinked)
+            {organization?.qrCodes.length} códigos no total (
+            {unlinkedCodes.length} não vinculados)
           </span>
         </div>
         <div className="flex flex-col justify-end gap-3">
@@ -173,7 +173,7 @@ export default function AdminOrgQrCodes() {
               name="intent"
               value="createOrphans"
             >
-              Generate Unlinked QR codes
+              Gerar códigos QR não vinculados
             </Button>
           </Form>
           <div className="flex justify-end gap-3">
@@ -185,7 +185,7 @@ export default function AdminOrgQrCodes() {
               className="whitespace-nowrap"
               variant="secondary"
             >
-              Print unlinked codes
+              Imprimir códigos não vinculados
             </Button>
             <Button
               to={`/api/${organization.id}/qr-codes.zip?${new URLSearchParams({
@@ -195,7 +195,7 @@ export default function AdminOrgQrCodes() {
               className="whitespace-nowrap"
               variant="secondary"
             >
-              Print linked codes
+              Imprimir códigos vinculados
             </Button>
           </div>
         </div>
@@ -205,16 +205,16 @@ export default function AdminOrgQrCodes() {
           <thead className="bg-gray-100">
             <tr className="font-semibold">
               <th className="border-b p-4 text-left text-gray-600 md:px-6">
-                QR code id
+                ID do código QR
               </th>
               <th className="border-b p-4 text-left text-gray-600 md:px-6">
-                Asset
+                Ativo
               </th>
               <th className="border-b p-4 text-left text-gray-600 md:px-6">
                 Kit
               </th>
               <th className="border-b p-4 text-left text-gray-600 md:px-6">
-                Created At
+                Criado em
               </th>
             </tr>
           </thead>

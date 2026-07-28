@@ -6,7 +6,7 @@ import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 
 export const loader = () => null;
 
-export const meta = () => [{ title: appendToMetaTitle("Authentication") }];
+export const meta = () => [{ title: appendToMetaTitle("Autenticação") }];
 
 export default function App() {
   const matches = useMatches();

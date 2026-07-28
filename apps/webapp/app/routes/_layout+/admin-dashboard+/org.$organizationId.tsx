@@ -41,7 +41,7 @@ import { requireAdmin } from "~/utils/roles.server";
 import { validateDomains } from "~/utils/sso.server";
 
 export const meta = () => [
-  { title: appendToMetaTitle("Organization details") },
+  { title: appendToMetaTitle("Detalhes da organização") },
 ];
 export const loader = async ({ context, params }: LoaderFunctionArgs) => {
   const authSession = context.getSession();
@@ -72,11 +72,11 @@ export const loader = async ({ context, params }: LoaderFunctionArgs) => {
       .catch((cause) => {
         throw new ShelfError({
           cause,
-          title: "Organization not found",
+          title: "Organização não encontrada",
           message:
-            "The organization you are trying to access does not exist or you do not have permission to access it.",
+            "A organização que você está tentando acessar não existe ou você não tem permissão para acessá-la.",
           additionalData: { userId, params },
-          label: "Admin dashboard",
+          label: "Dashboard",
         });
       });
 
@@ -302,7 +302,7 @@ export default function OrgPage() {
       )}
       <div className="my-5 flex gap-3">
         <div className="flex w-[400px] flex-col gap-2 bg-gray-200 p-4">
-          <h4>Organization details</h4>
+          <h4>Detalhes da organização</h4>
           <ol className="">
             {Object.entries(organization).map(
               ([key, value]) =>
@@ -319,8 +319,11 @@ export default function OrgPage() {
             )}
           </ol>
           <hr className="border-1 border-gray-700" />
-          <h4>Enable SSO</h4>
-          <p>Enable or disable SSO functionality for a workspace</p>
+          <h4>Habilitar SSO</h4>
+          <p>
+            Habilitar ou desabilitar funcionalidade SSO para um espaço de
+            trabalho
+          </p>
           <fetcher.Form
             method="post"
             onChange={(e) => fetcher.submit(e.currentTarget)}
@@ -328,7 +331,7 @@ export default function OrgPage() {
             <div className="flex justify-between gap-3">
               <div>
                 <p className="text-[14px] font-medium text-gray-700">
-                  Toggle SSO
+                  Alternar SSO
                 </p>
               </div>
               <Switch
@@ -336,14 +339,17 @@ export default function OrgPage() {
                 disabled={isFormProcessing(fetcher.state)} // Disable for self service users
                 defaultChecked={organization?.enabledSso}
                 required
-                title={"Toggle SSO"}
+                title={"Alternar SSO"}
               />
               <input type="hidden" value="toggleSso" name="intent" />
             </div>
           </fetcher.Form>
           <hr className="border-1 border-gray-700" />
-          <h4>Enable/Disable Barcodes</h4>
-          <p>Enable or disable barcode functionality for this workspace</p>
+          <h4>Habilitar/Desabilitar Códigos de Barras</h4>
+          <p>
+            Habilitar ou desabilitar funcionalidade de códigos de barras para
+            este espaço de trabalho
+          </p>
           <fetcher.Form
             method="post"
             onChange={(e) => fetcher.submit(e.currentTarget)}
@@ -351,7 +357,7 @@ export default function OrgPage() {
             <div className="flex justify-between gap-3">
               <div>
                 <p className="text-[14px] font-medium text-gray-700">
-                  Enable Barcodes
+                  Habilitar Códigos de Barras
                 </p>
               </div>
               <Switch
@@ -359,14 +365,17 @@ export default function OrgPage() {
                 disabled={isFormProcessing(fetcher.state)}
                 defaultChecked={organization.barcodesEnabled}
                 required
-                title={"Toggle Barcodes"}
+                title={"Alternar Códigos de Barras"}
               />
               <input type="hidden" value="toggleBarcodes" name="intent" />
             </div>
           </fetcher.Form>
           <hr className="border-1 border-gray-700" />
-          <h4>Enable/Disable Audits</h4>
-          <p>Enable or disable audit functionality for this workspace</p>
+          <h4>Habilitar/Desabilitar Auditorias</h4>
+          <p>
+            Habilitar ou desabilitar funcionalidade de auditorias para este
+            espaço de trabalho
+          </p>
           <fetcher.Form
             method="post"
             onChange={(e) => fetcher.submit(e.currentTarget)}
@@ -374,7 +383,7 @@ export default function OrgPage() {
             <div className="flex justify-between gap-3">
               <div>
                 <p className="text-[14px] font-medium text-gray-700">
-                  Enable Audits
+                  Habilitar Auditorias
                 </p>
               </div>
               <Switch
@@ -382,13 +391,13 @@ export default function OrgPage() {
                 disabled={isFormProcessing(fetcher.state)}
                 defaultChecked={organization.auditsEnabled}
                 required
-                title={"Toggle Audits"}
+                title={"Alternar Auditorias"}
               />
               <input type="hidden" value="toggleAudits" name="intent" />
             </div>
           </fetcher.Form>
           <hr className="border-1 border-gray-700" />
-          <h4>Enable/Disabled Workspace</h4>
+          <h4>Habilitar/Desabilitar Espaço de Trabalho</h4>
           <fetcher.Form
             method="post"
             onChange={(e) => fetcher.submit(e.currentTarget)}
@@ -396,7 +405,7 @@ export default function OrgPage() {
             <div className="flex justify-between gap-3">
               <div>
                 <p className="text-[14px] font-medium text-gray-700">
-                  Disabled Workspace
+                  Espaço de Trabalho Desabilitado
                 </p>
               </div>
               <Switch
@@ -404,7 +413,7 @@ export default function OrgPage() {
                 disabled={isFormProcessing(fetcher.state)} // Disable for self service users
                 defaultChecked={organization.workspaceDisabled}
                 required
-                title={"Disabled workspace"}
+                title={"Desabilitar espaço de trabalho"}
               />
               <input type="hidden" value="disableWorkspace" name="intent" />
             </div>
@@ -415,24 +424,26 @@ export default function OrgPage() {
             <Form method="post">
               <div>
                 <div className=" border-b pb-5">
-                  <h2 className=" text-[18px] font-semibold">SSO details</h2>
+                  <h2 className=" text-[18px] font-semibold">
+                    Detalhes do SSO
+                  </h2>
                   <p>
-                    This workspace has SSO enabled so you can see your SSO
-                    settings.
+                    Este espaço de trabalho tem SSO habilitado, então você pode
+                    ver suas configurações de SSO.
                   </p>
                 </div>
 
                 <div className="flex flex-col">
                   <FormRow
-                    rowLabel={"SSO Domain"}
+                    rowLabel={"Domínio SSO"}
                     className="block border-b-0 pb-0 [&>div]:lg:basis-auto"
                     subHeading={
-                      "The domain that this workspace is linked to. If you want it changed, please contact support."
+                      "O domínio ao qual este espaço de trabalho está vinculado. Se você quiser alterá-lo, entre em contato com o suporte."
                     }
                     required
                   >
                     <Input
-                      label="SSO Domain"
+                      label="Domínio SSO"
                       name="domain"
                       hideLabel
                       className="disabled w-full"
@@ -442,18 +453,18 @@ export default function OrgPage() {
                   </FormRow>
 
                   <FormRow
-                    rowLabel={`Administrator role group id`}
+                    rowLabel={`ID do grupo de função de administrador`}
                     subHeading={
                       <div>
-                        Place the Id of the group that should be mapped to the{" "}
-                        <b>Administrator</b> role.
+                        Coloque o ID do grupo que deve ser mapeado para a função{" "}
+                        <b>Administrador</b>.
                       </div>
                     }
                     className="block border-b-0 pb-0 [&>div]:lg:basis-auto"
                     required
                   >
                     <Input
-                      label={"Administrator role group id"}
+                      label={"ID do grupo de função de administrador"}
                       hideLabel
                       className="w-full"
                       name={"adminGroupId"}
@@ -465,18 +476,18 @@ export default function OrgPage() {
                   </FormRow>
 
                   <FormRow
-                    rowLabel={`Self service role group id`}
+                    rowLabel={`ID do grupo de função de self-service`}
                     subHeading={
                       <div>
-                        Place the Id of the group that should be mapped to the{" "}
-                        <b>Self service</b> role.
+                        Coloque o ID do grupo que deve ser mapeado para a função{" "}
+                        <b>Self-service</b>.
                       </div>
                     }
                     className="block border-b-0 pb-0 [&>div]:lg:basis-auto"
                     required
                   >
                     <Input
-                      label={"Self service role group id"}
+                      label={"ID do grupo de função de self-service"}
                       hideLabel
                       name={"selfServiceGroupId"}
                       required
@@ -505,7 +516,7 @@ export default function OrgPage() {
         <div className="w-[400px] bg-gray-200 p-4">
           <div className="flex flex-col gap-8">
             <div>
-              <h3>Export assets backup</h3>
+              <h3>Exportar backup de ativos</h3>
               <Button
                 type="submit"
                 to={`/api/admin/export-org-assets/${
@@ -514,11 +525,11 @@ export default function OrgPage() {
                 download={true}
                 reloadDocument={true}
               >
-                Export assets backup
+                Exportar backup de ativos
               </Button>
             </div>
             <div>
-              <h3>Import assets backup</h3>
+              <h3>Importar backup de ativos</h3>
               <FileForm
                 intent="backup"
                 url={`/api/admin/import-org-assets/${organization.id}`}
@@ -526,7 +537,7 @@ export default function OrgPage() {
             </div>
 
             <div>
-              <h3>Import content</h3>
+              <h3>Importar conteúdo</h3>
               <FileForm intent={"content"} />
             </div>
           </div>
@@ -536,10 +547,10 @@ export default function OrgPage() {
       <div className="mt-10">
         <HorizontalTabs
           items={[
-            { to: "assets", content: "Assets" },
-            { to: "qr-codes", content: "QR codes" },
-            { to: "members", content: "Members" },
-            { to: "transfer-ownership", content: "Transfer Ownership" },
+            { to: "assets", content: "Ativos" },
+            { to: "qr-codes", content: "Códigos QR" },
+            { to: "members", content: "Membros" },
+            { to: "transfer-ownership", content: "Transferir Propriedade" },
           ]}
         />
         <div>

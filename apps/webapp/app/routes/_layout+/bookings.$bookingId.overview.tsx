@@ -483,7 +483,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
 
     const modelName = {
       singular: "item",
-      plural: "items",
+      plural: "itens",
     };
 
     const header: HeaderData = {

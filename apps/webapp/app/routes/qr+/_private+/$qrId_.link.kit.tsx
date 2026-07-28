@@ -266,10 +266,10 @@ export default function QrLinkExisting() {
           /** Clicking on the row will add the current asset to the atom of selected assets */
           navigate={handleSelectKit}
           customEmptyStateContent={{
-            title: "You haven't added any kits yet.",
-            text: "What are you waiting for? Create your first kit now!",
+            title: "Você ainda não adicionou nenhum kit.",
+            text: "O que você está esperando? Crie seu primeiro kit agora!",
             newButtonRoute: `/kits/new?qrId=${qrId}`,
-            newButtonContent: "Create new kit and link",
+            newButtonContent: "Criar novo kit e vincular",
           }}
           className="h-full border-t-0"
         />

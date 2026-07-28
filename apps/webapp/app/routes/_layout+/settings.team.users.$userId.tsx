@@ -138,9 +138,9 @@ export default function UserPage() {
   });
 
   const TABS: Item[] = [
-    { to: "assets", content: "Assets" },
-    { to: "bookings", content: "Bookings" },
-    ...(canReadUserNotes ? [{ to: "notes", content: "Notes" }] : []),
+    { to: "assets", content: "Ativos" },
+    { to: "bookings", content: "Reservas" },
+    ...(canReadUserNotes ? [{ to: "notes", content: "Notas" }] : []),
   ];
   /**
    * We find the user's role in the current organization

@@ -26,7 +26,7 @@ type SidebarNavProps = {
  */
 function getNavItemTooltip(navItem: NavItem) {
   if (typeof navItem.disabled === "boolean" && navItem.disabled) {
-    return `${navItem.title} is disabled`;
+    return `${navItem.title} está desabilitado`;
   }
 
   if (typeof navItem.disabled === "object") {
@@ -75,9 +75,7 @@ function NavItemRenderer({
         <SidebarMenuItem>
           <SidebarGroupLabel
             className={
-              navItem.title.toLowerCase() === "organization"
-                ? "mt-4"
-                : undefined
+              navItem.title.toLowerCase() === "organização" ? "mt-4" : undefined
             }
           >
             {navItem.title}
@@ -88,12 +86,12 @@ function NavItemRenderer({
 
     case "button": {
       // Special handling for Updates button
-      if (navItem.title === "Updates") {
+      if (navItem.title === "Atualizações") {
         return <UpdatesNavItem />;
       }
 
       // Special handling for Feedback button
-      if (navItem.title === "Questions/Feedback") {
+      if (navItem.title === "Perguntas/Feedback") {
         return <FeedbackNavItem />;
       }
 

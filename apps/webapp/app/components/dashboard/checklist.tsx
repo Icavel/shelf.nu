@@ -25,16 +25,18 @@ export default function OnboardingChecklist() {
           as="h2"
           className="break-all text-display-xs font-semibold md:text-display-sm"
         >
-          Welcome
+          Bem-vindo
         </Heading>
-        <SubHeading>Complete all tasks to unlock your dashboard.</SubHeading>
+        <SubHeading>
+          Complete todas as tarefas para desbloquear seu painel.
+        </SubHeading>
       </div>
       <div className="mb-8">
         <div className="mb-4">
-          <h4 className=" text-lg font-semibold">Stay organized</h4>
+          <h4 className=" text-lg font-semibold">Mantenha-se organizado</h4>
           <p className="text-[14px] text-gray-600">
-            Organizing your assets improves overview and unlocks the power of
-            our filters and search bar.
+            Organizar seus ativos melhora a visão geral e desbloqueia o poder de
+            nossos filtros e barra de pesquisa.
           </p>
         </div>
         <ul className="onboarding-checklist -mx-1 xl:flex xl:flex-wrap">
@@ -52,10 +54,10 @@ export default function OnboardingChecklist() {
                 <div className="text-[14px]">
                   <div className="mb-3">
                     <h6 className="font-medium text-gray-700">
-                      Create your first asset
+                      Crie seu primeiro ativo
                     </h6>
                     <p className=" text-gray-600">
-                      Each asset gets it’s own encrypted QR tag.
+                      Cada ativo recebe sua própria tag QR criptografada.
                     </p>
                   </div>
                   <div className="flex gap-3">
@@ -64,10 +66,10 @@ export default function OnboardingChecklist() {
                       target="_blank"
                       className=" font-semibold text-gray-600"
                     >
-                      Learn more
+                      Saiba mais
                     </Link>
                     <Button variant="link" to="/assets/new">
-                      New asset
+                      Novo ativo
                     </Button>
                   </div>
                 </div>
@@ -91,11 +93,11 @@ export default function OnboardingChecklist() {
                 <div className="text-[14px]">
                   <div className="mb-3">
                     <h6 className="font-medium text-gray-700">
-                      Create a custom category
+                      Crie uma categoria personalizada
                     </h6>
                     <p className=" text-gray-600">
-                      View, edit or delete our default categories and build your
-                      own.
+                      Visualize, edite ou exclua nossas categorias padrão e
+                      construa as suas próprias.
                     </p>
                   </div>
                   <div className="flex gap-3">
@@ -104,10 +106,10 @@ export default function OnboardingChecklist() {
                       target="_blank"
                       className=" font-semibold text-gray-600"
                     >
-                      Learn more
+                      Saiba mais
                     </Link>
                     <Button variant="link" to="/categories/new">
-                      New category
+                      Nova categoria
                     </Button>
                   </div>
                 </div>
@@ -130,15 +132,15 @@ export default function OnboardingChecklist() {
                 </div>
                 <div className="text-[14px]">
                   <div className="mb-3">
-                    <h6 className="font-medium text-gray-700">Create a tag</h6>
+                    <h6 className="font-medium text-gray-700">Crie uma tag</h6>
                     <p className=" text-gray-600">
-                      Tags are small pieces of information that can be added to
-                      assets.
+                      Tags são pequenas informações que podem ser adicionadas
+                      aos ativos.
                     </p>
                   </div>
                   <div className="flex gap-3">
                     <Button variant="link" to="/tags/new">
-                      New tag
+                      Nova tag
                     </Button>
                   </div>
                 </div>
@@ -152,10 +154,13 @@ export default function OnboardingChecklist() {
       </div>
       <div className="mb-8">
         <div className="mb-4">
-          <h4 className=" text-lg font-semibold">Team, custody and bookings</h4>
+          <h4 className=" text-lg font-semibold">
+            Equipe, responsabilidade e reservas
+          </h4>
           <p className="text-[14px] text-gray-600">
-            Assign custody to your team members. Consider upgrading to Team to
-            invite other users to your workspace.
+            Atribua responsabilidade aos membros da sua equipe. Considere fazer
+            upgrade para Equipe para convidar outros usuários ao seu espaço de
+            trabalho.
           </p>
         </div>
         <ul className="onboarding-checklist -mx-1 xl:flex xl:flex-wrap">
@@ -173,11 +178,11 @@ export default function OnboardingChecklist() {
                 <div className="text-[14px]">
                   <div className="mb-3">
                     <h6 className="font-medium text-gray-700">
-                      Add a team member
+                      Adicione um membro da equipe
                     </h6>
                     <p className=" text-gray-600">
-                      Track who has custody over an asset by adding your team
-                      members to shelf.
+                      Rastreie quem tem responsabilidade sobre um ativo
+                      adicionando sua equipe ao shelf.
                     </p>
                   </div>
                   <div className="flex gap-3">
@@ -186,10 +191,10 @@ export default function OnboardingChecklist() {
                       target="_blank"
                       className=" font-semibold text-gray-600"
                     >
-                      Learn more
+                      Saiba mais
                     </Link>
                     <Button variant="link" to="/settings/team">
-                      New team member
+                      Novo membro da equipe
                     </Button>
                   </div>
                 </div>
@@ -213,11 +218,11 @@ export default function OnboardingChecklist() {
                 <div className="text-[14px]">
                   <div className="mb-3">
                     <h6 className="font-medium text-gray-700">
-                      Assign custody over an asset
+                      Atribua responsabilidade sobre um ativo
                     </h6>
                     <p className=" text-gray-600">
-                      View, edit or delete our default categories and build your
-                      own.
+                      Visualize, edite ou exclua nossas categorias padrão e
+                      construa as suas próprias.
                     </p>
                   </div>
                   <div className="flex gap-3">
@@ -226,7 +231,7 @@ export default function OnboardingChecklist() {
                       target="_blank"
                       className=" font-semibold text-gray-600"
                     >
-                      Learn more
+                      Saiba mais
                     </Link>
                   </div>
                 </div>
@@ -240,10 +245,12 @@ export default function OnboardingChecklist() {
       </div>
       <div className="mb-8">
         <div className="mb-4">
-          <h4 className=" text-lg font-semibold">Customize your experience</h4>
+          <h4 className=" text-lg font-semibold">
+            Personalize sua experiência
+          </h4>
           <p className="text-[14px] text-gray-600">
-            Optimize your workflow and use Shelf in way that works for you and
-            your organizations.
+            Otimize seu fluxo de trabalho e use Shelf de uma forma que funcione
+            para você e suas organizações.
           </p>
         </div>
         <ul className="onboarding-checklist -mx-1 xl:flex xl:flex-wrap">
@@ -261,10 +268,11 @@ export default function OnboardingChecklist() {
                 <div className="text-[14px]">
                   <div className="mb-3">
                     <h6 className="font-medium text-gray-700">
-                      Create a custom field
+                      Crie um campo personalizado
                     </h6>
                     <p className=" text-gray-600">
-                      Improve your asset database with custom field types.
+                      Melhore seu banco de dados de ativos com tipos de campos
+                      personalizados.
                     </p>
                   </div>
                   <div className="flex gap-3">
@@ -273,10 +281,10 @@ export default function OnboardingChecklist() {
                       target="_blank"
                       className=" font-semibold text-gray-600"
                     >
-                      Learn more
+                      Saiba mais
                     </Link>
                     <Button variant="link" to="/settings/custom-fields/new">
-                      New custom field
+                      Novo campo personalizado
                     </Button>
                   </div>
                 </div>
@@ -294,7 +302,7 @@ export default function OnboardingChecklist() {
       >
         <input type="hidden" name="skipOnboardingChecklist" value="skipped" />
         <Button variant="link" type="submit">
-          Skip tour, continue to dashboard
+          Pular tour, continuar para o painel
         </Button>
       </fetcher.Form>
     </div>

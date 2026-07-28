@@ -354,8 +354,8 @@ export default function AuditDetailsPage() {
   const canScanAndComplete = isAssignee || (isAdminOrOwner && hasNoAssignees);
 
   const items = [
-    { to: "overview", content: "Overview" },
-    { to: "activity", content: "Activity" },
+    { to: "overview", content: "Visão Geral" },
+    { to: "activity", content: "Atividade" },
   ];
 
   const matches = useMatches();

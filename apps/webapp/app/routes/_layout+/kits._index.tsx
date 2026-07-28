@@ -193,13 +193,13 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         modelName,
         search,
         hasActiveFilters,
-        searchFieldLabel: "Search kits",
+        searchFieldLabel: "Buscar kits",
         teamMembers,
         totalTeamMembers,
         currentUserTeamMember,
         searchFieldTooltip: {
-          title: "Search your kits database",
-          text: "Search kits based on name or description.",
+          title: "Buscar no banco de kits",
+          text: "Buscar kits com base no nome ou descrição.",
         },
         locations,
         totalLocations,
@@ -245,8 +245,8 @@ export default function KitsIndexPage() {
     <>
       <Header>
         {canCreateKit && (
-          <Button to="new" role="link" aria-label="new kit">
-            New kit
+          <Button to="new" role="link" aria-label="novo kit">
+            Novo kit
           </Button>
         )}
       </Header>
@@ -269,13 +269,13 @@ export default function KitsIndexPage() {
             <DynamicDropdown
               trigger={
                 <div className="my-2 flex cursor-pointer items-center gap-2 md:my-0">
-                  Custodian{" "}
+                  Responsável{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "teamMember", queryKey: "name", deletedAt: null }}
-              label="Filter by custodian"
-              placeholder="Search team members"
+              label="Filtrar por responsável"
+              placeholder="Buscar membros da equipe"
               countKey="totalTeamMembers"
               initialDataKey="teamMembers"
               transformItem={(item) => ({
@@ -339,36 +339,36 @@ export default function KitsIndexPage() {
             ItemComponent={ListContent}
             bulkActions={isBase ? undefined : <BulkActionsDropdown />}
             customEmptyStateContent={{
-              title: "No kits yet",
-              text: "Kits let you group related assets together. Create a kit to bundle equipment that's typically used as a set.",
+              title: "Nenhum kit ainda",
+              text: "Kits permitem agrupar ativos relacionados. Crie um kit para agrupar equipamentos que são geralmente usados como um conjunto.",
               newButtonRoute: "/kits/new",
-              newButtonContent: "Create your first kit",
+              newButtonContent: "Crie seu primeiro kit",
             }}
             headerChildren={
               <>
-                <Th>Category</Th>
-                <Th>Location</Th>
-                <Th>Description</Th>
-                <Th>Assets</Th>
+                <Th>Categoria</Th>
+                <Th>Localização</Th>
+                <Th>Descrição</Th>
+                <Th>Ativos</Th>
                 <Th className="flex items-center gap-1 whitespace-nowrap">
-                  Custodian{" "}
+                  Responsável{" "}
                   <InfoTooltip
                     iconClassName="size-4"
                     content={
                       <>
-                        <h6>Asset custody</h6>
+                        <h6>Responsabilidade do ativo</h6>
                         <p>
-                          This column shows if a user has custody of the asset
-                          either via direct assignment or via a booking. If you
-                          see <GrayBadge>private</GrayBadge> that means you
-                          don't have the permissions to see who has custody of
-                          the asset.
+                          Esta coluna mostra se um usuário tem responsabilidade
+                          sobre o ativo através de atribuição direta ou reserva.
+                          Se você ver <GrayBadge>privado</GrayBadge> isso
+                          significa que você não tem permissão para ver quem tem
+                          responsabilidade sobre o ativo.
                         </p>
                       </>
                     }
                   />
                 </Th>
-                <Th>Actions</Th>
+                <Th>Ações</Th>
               </>
             }
           />

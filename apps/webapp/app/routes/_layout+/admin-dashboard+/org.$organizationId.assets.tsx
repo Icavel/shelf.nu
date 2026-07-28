@@ -20,7 +20,9 @@ import {
 } from "~/utils/permissions/permission.data";
 import { requireAdmin, requirePermission } from "~/utils/roles.server";
 
-export const meta = () => [{ title: appendToMetaTitle("Organization assets") }];
+export const meta = () => [
+  { title: appendToMetaTitle("Ativos da organização") },
+];
 
 export const loader = async ({
   request,
@@ -63,8 +65,8 @@ export const loader = async ({
     // it into the `custody.custodian` structure the UI expects.
     assets = updateAssetsWithBookingCustodians(assets);
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "ativo",
+      plural: "ativos",
     };
 
     return payload({
@@ -77,10 +79,10 @@ export const loader = async ({
       perPage,
       totalPages,
       modelName,
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: "Buscar ativos",
       searchFieldTooltip: {
-        title: "Search your asset database",
-        text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",
+        title: "Buscar seu banco de dados de ativos",
+        text: "Buscar ativos com base no nome ou descrição do ativo, categoria, tag, localização, nome do responsável. Simplesmente separe suas palavras-chave por um espaço: 'Laptop lenovo 2020'.",
       },
       totalCategories,
       totalTags,
@@ -144,8 +146,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
         });
 
         sendNotification({
-          title: "Assets deleted",
-          message: "Your assets has been deleted successfully",
+          title: "Ativos excluídos",
+          message: "Seus ativos foram excluídos com sucesso",
           icon: { name: "success", variant: "success" },
           senderId: authSession.userId,
         });
@@ -169,7 +171,7 @@ export default function AdminOrgQrAssets() {
     <>
       <div className="flex justify-between">
         <div className="flex items-end gap-3">
-          <h2>Assets</h2>
+          <h2>Ativos</h2>
         </div>
       </div>
       <AssetsList disableBulkActions />

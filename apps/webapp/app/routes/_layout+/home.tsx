@@ -295,7 +295,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalValuation = assetAggregation._sum.valuation ?? 0;
 
     const header: HeaderData = {
-      title: "Home",
+      title: "Início",
     };
 
     return payload({
@@ -342,13 +342,13 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
 }
 
 export const meta: MetaFunction<typeof loader> = () => [
-  { title: appendToMetaTitle("Home") },
+  { title: appendToMetaTitle("Início") },
 ];
 
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: styles }];
 
 export const handle = {
-  breadcrumb: () => <Link to="/home">Home</Link>,
+  breadcrumb: () => <Link to="/home">Início</Link>,
 };
 
 export default function HomePage() {

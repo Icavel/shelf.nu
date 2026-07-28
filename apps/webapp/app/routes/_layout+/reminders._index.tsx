@@ -36,10 +36,10 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
         request,
       });
 
-    const header: HeaderData = { title: "Reminders" };
+    const header: HeaderData = { title: "Lembretes" };
     const modelName = {
-      singular: "reminder",
-      plural: "reminders",
+      singular: "lembrete",
+      plural: "lembretes",
     };
 
     return payload({
@@ -50,10 +50,10 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       page,
       perPage,
       totalPages,
-      searchFieldLabel: "Search reminders",
+      searchFieldLabel: "Buscar lembretes",
       searchFieldTooltip: {
-        title: "Search reminders",
-        text: "Search reminders by reminder name, message, asset name or team member name. Separate your keywords by a comma(,) to search with OR condition. For example: searching 'Laptop, maintenance' will find reminders matching any of these terms.",
+        title: "Buscar lembretes",
+        text: "Buscar lembretes por nome do lembrete, mensagem, nome do ativo ou nome do membro da equipe. Separe suas palavras-chave por vírgula(,) para buscar com condição OR. Por exemplo: buscar 'Laptop, manutenção' encontrará lembretes correspondentes a qualquer um destes termos.",
       },
       search,
     });
@@ -96,8 +96,8 @@ export default function Reminders() {
       <Header
         subHeading={
           <>
-            To create a new reminder, navigate to the asset of your choice and
-            use <b>{"Actions > Set Reminder"}</b>
+            Para criar um novo lembrete, navegue até o ativo de sua escolha e
+            use <b>{"Ações > Definir Lembrete"}</b>
           </>
         }
       />

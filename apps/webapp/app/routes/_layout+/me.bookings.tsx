@@ -69,8 +69,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const header: HeaderData = { title: "My bookings" };
 
     const modelName = {
-      singular: "booking",
-      plural: "bookings",
+      singular: "reserva",
+      plural: "reservas",
     };
 
     return data(

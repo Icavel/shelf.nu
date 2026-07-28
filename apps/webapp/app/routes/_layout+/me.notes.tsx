@@ -69,7 +69,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     });
 
     const header: HeaderData = {
-      title: "Notes",
+      title: "Notas",
     };
 
     return payload({

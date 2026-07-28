@@ -18,7 +18,7 @@ export const SendOtpSchema = z.object({
     .string()
     .transform((email) => email.toLowerCase())
     .refine(validEmail, () => ({
-      message: "Please enter a valid email",
+      message: "Por favor, insira um e-mail válido",
     })),
   mode: z.enum(["login", "signup", "confirm_signup"]).optional(),
 });
@@ -30,16 +30,16 @@ export function ContinueWithEmailForm({ mode }: { mode: "login" | "signup" }) {
 
   const isLoading = state === "submitting" || state === "loading";
   const buttontext =
-    mode === "login" ? "Continue with OTP" : "Sign up with OTP";
+    mode === "login" ? "Continuar com OTP" : "Inscreva-se com OTP";
   const buttonLabel = isLoading
-    ? "Sending you a one time password..."
+    ? "Enviando uma senha de uso único para você..."
     : buttontext;
 
   return (
     <sendOTP.Form method="post" action="/send-otp" ref={zo.ref}>
       <input type="hidden" name="mode" value={mode} />
       <Input
-        label="Email"
+        label="E-mail"
         hideLabel={true}
         type="email"
         name="email"
@@ -59,7 +59,7 @@ export function ContinueWithEmailForm({ mode }: { mode: "login" | "signup" }) {
         variant="secondary"
         className="mt-3"
         data-test-id="continueWithOtpButton"
-        title="One Time Password (OTP) is the most secure way to login. We will send you a code to your email."
+        title="A Senha de Uso Único (OTP) é a forma mais segura de fazer login. Enviaremos um código para o seu e-mail."
       >
         {buttonLabel}
       </Button>

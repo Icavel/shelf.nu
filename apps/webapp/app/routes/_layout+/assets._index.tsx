@@ -352,20 +352,20 @@ export default function AssetIndexPage() {
             <Button
               to="new"
               role="link"
-              aria-label={`new asset`}
+              aria-label={`novo ativo`}
               data-test-id="createNewAsset"
             >
-              New asset
+              Novo ativo
             </Button>
           </>
         </When>
       </Header>
       <AssetsList
         customEmptyStateContent={{
-          title: "No assets yet",
-          text: "Assets are the core of your inventory. Create your first asset to start tracking equipment, devices, or anything your team manages.",
+          title: "Nenhum ativo ainda",
+          text: "Ativos são o núcleo do seu inventário. Crie seu primeiro ativo para começar a rastrear equipamentos, dispositivos ou qualquer coisa que sua equipe gerencia.",
           newButtonRoute: "/assets/new",
-          newButtonContent: "Create your first asset",
+          newButtonContent: "Crie seu primeiro ativo",
         }}
       />
     </div>

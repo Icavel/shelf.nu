@@ -223,12 +223,13 @@ export default function BulkDownloadQrDialog({
                 }
               >
                 <h4 className="mb-1">
-                  Download qr codes for{" "}
-                  {allAssetsSelected ? "all" : selectedAssets.length} asset(s).
+                  Baixar códigos QR para{" "}
+                  {allAssetsSelected ? "todos" : selectedAssets.length}{" "}
+                  ativo(s).
                 </h4>
                 <p className="mb-4">
-                  {allAssetsSelected ? "All" : selectedAssets.length} qr code(s)
-                  will be downloaded in a zip file.
+                  {allAssetsSelected ? "Todos" : selectedAssets.length}{" "}
+                  código(s) QR serão baixados em um arquivo zip.
                 </p>
               </When>
 

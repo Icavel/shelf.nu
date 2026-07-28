@@ -23,9 +23,9 @@ import { SavedFilterPresetsControls } from "./saved-filter-presets";
 import { AvailabilityViewToggle } from "./view-toggle";
 
 export const ASSET_SORTING_OPTIONS = {
-  title: "Name",
-  createdAt: "Date created",
-  updatedAt: "Date updated",
+  title: "Nome",
+  createdAt: "Data de criação",
+  updatedAt: "Data de atualização",
 } as const;
 
 export function AssetIndexFilters({
@@ -78,7 +78,7 @@ export function AssetIndexFilters({
                 className="block min-w-28 max-w-none font-normal text-gray-600 hover:text-gray-700"
                 type="button"
               >
-                Clear all filters
+                Limpar todos os filtros
               </Button>
               <div className="text-gray-600"> | </div>
             </div>
@@ -87,18 +87,18 @@ export function AssetIndexFilters({
             <DynamicDropdown
               trigger={
                 <div className="flex cursor-pointer items-center gap-2">
-                  Categories{" "}
+                  Categorias{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "category", queryKey: "name" }}
-              label="Filter by category"
-              placeholder="Search categories"
+              label="Filtrar por categoria"
+              placeholder="Buscar categorias"
               initialDataKey="categories"
               countKey="totalCategories"
               withoutValueItem={{
                 id: "uncategorized",
-                name: "Uncategorized",
+                name: "Sem categoria",
               }}
             />
             <DynamicDropdown
@@ -108,28 +108,28 @@ export function AssetIndexFilters({
                 </div>
               }
               model={{ name: "tag", queryKey: "name" }}
-              label="Filter by tag"
+              label="Filtrar por tag"
               initialDataKey="tags"
               countKey="totalTags"
               withoutValueItem={{
                 id: "untagged",
-                name: "Without tag",
+                name: "Sem tag",
               }}
             />
             <DynamicDropdown
               trigger={
                 <div className="flex cursor-pointer items-center gap-2">
-                  Locations{" "}
+                  Localizações{" "}
                   <ChevronRight className="hidden rotate-90 md:inline" />
                 </div>
               }
               model={{ name: "location", queryKey: "name" }}
-              label="Filter by location"
+              label="Filtrar por localização"
               initialDataKey="locations"
               countKey="totalLocations"
               withoutValueItem={{
                 id: "without-location",
-                name: "Without location",
+                name: "Sem localização",
               }}
               renderItem={({ metadata }) => (
                 <div className="flex items-center gap-2">
@@ -146,7 +146,7 @@ export function AssetIndexFilters({
               <DynamicDropdown
                 trigger={
                   <div className="flex cursor-pointer items-center gap-2">
-                    Custodian{" "}
+                    Responsável{" "}
                     <ChevronRight className="hidden rotate-90 md:inline" />
                   </div>
                 }
@@ -156,13 +156,13 @@ export function AssetIndexFilters({
                   deletedAt: null,
                 }}
                 renderItem={(item) => resolveTeamMemberName(item, true)}
-                label="Filter by custodian"
-                placeholder="Search team members"
+                label="Filtrar por responsável"
+                placeholder="Buscar membros da equipe"
                 initialDataKey="teamMembers"
                 countKey="totalTeamMembers"
                 withoutValueItem={{
                   id: "without-custody",
-                  name: "Without custody",
+                  name: "Sem responsabilidade",
                 }}
               />
             </When>

@@ -134,8 +134,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     await deleteTag({ id, organizationId });
 
     sendNotification({
-      title: "Tag deleted",
-      message: "Your tag has been deleted successfully",
+      title: "Tag excluída",
+      message: "Sua tag foi excluída com sucesso",
       icon: { name: "trash", variant: "error" },
       senderId: userId,
     });
@@ -161,10 +161,10 @@ export default function CategoriesPage() {
         <Button
           to="new"
           role="link"
-          aria-label={`new tag`}
+          aria-label={`nova tag`}
           data-test-id="createNewTag"
         >
-          New tag
+          Nova tag
         </Button>
       </Header>
       <ListContentWrapper>
@@ -179,17 +179,17 @@ export default function CategoriesPage() {
             isBaseOrSelfService ? undefined : <BulkActionsDropdown />
           }
           customEmptyStateContent={{
-            title: "No tags yet",
-            text: "Tags let you label assets with flexible keywords. Create tags to add custom metadata to your inventory.",
+            title: "Nenhuma tag ainda",
+            text: "Tags permitem rotular ativos com palavras-chave flexíveis. Crie tags para adicionar metadados personalizados ao seu inventário.",
             newButtonRoute: "/tags/new",
-            newButtonContent: "Create your first tag",
+            newButtonContent: "Crie sua primeira tag",
           }}
           ItemComponent={TagItem}
           headerChildren={
             <>
-              <Th>Description</Th>
-              <Th>Use for</Th>
-              <Th>Actions</Th>
+              <Th>Descrição</Th>
+              <Th>Usar para</Th>
+              <Th>Ações</Th>
             </>
           }
         />
@@ -226,7 +226,7 @@ const TagItem = ({
             <GrayBadge key={useFor}>{formatEnum(useFor)}</GrayBadge>
           ))
         ) : (
-          <GrayBadge>All</GrayBadge>
+          <GrayBadge>Todos</GrayBadge>
         )}
       </div>
     </Td>

@@ -28,7 +28,7 @@ import {
 import { resolveUserDisplayName } from "~/utils/user";
 
 export const meta = () => [
-  { title: appendToMetaTitle("Transfer organization ownership") },
+  { title: appendToMetaTitle("Transferir propriedade da organização") },
 ];
 
 export async function loader({ context, params }: LoaderFunctionArgs) {
@@ -118,10 +118,10 @@ export async function action({ context, request, params }: ActionFunctionArgs) {
     });
 
     sendNotification({
-      title: "Ownership transferred",
-      message: `You have successfully transferred ownership of ${
+      title: "Propriedade transferida",
+      message: `Você transferiu com sucesso a propriedade de ${
         currentOrganization.name
-      } to ${resolveUserDisplayName(newOwner)}`,
+      } para ${resolveUserDisplayName(newOwner)}`,
       icon: { name: "success", variant: "success" },
       senderId: userId,
     });

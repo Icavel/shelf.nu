@@ -40,11 +40,11 @@ const items = [
         pathname.includes("qr-codes")),
   },
   { to: "qrs", content: "QR codes" },
-  { to: "announcements", content: "Announcements" },
-  { to: "updates", content: "Updates" },
-  { to: "move-location-images", content: "Move location images" },
-  { to: "generate-locations", content: "Generate locations" },
-  { to: "test-supabase-rls", content: "Test Supabase RLS" },
+  { to: "announcements", content: "Comunicados" },
+  { to: "updates", content: "Atualizações" },
+  { to: "move-location-images", content: "Mover imagens do local" },
+  { to: "generate-locations", content: "Gerar locais" },
+  { to: "test-supabase-rls", content: "Teste Supabase RLS" },
 ];
 
 export default function Area51Page() {

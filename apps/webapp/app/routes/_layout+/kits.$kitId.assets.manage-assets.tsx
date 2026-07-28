@@ -138,8 +138,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     ]);
 
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "ativo",
+      plural: "ativos",
     };
 
     return payload({
@@ -147,10 +147,10 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         title: `Add assets for ${kit.name}`,
         subHeading: "Fill up the kit with the assets of your choice.",
       },
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: "Buscar ativos",
       searchFieldTooltip: {
-        title: "Search your asset database",
-        text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",
+        title: "Buscar seu banco de dados de ativos",
+        text: "Buscar ativos com base no nome ou descrição do ativo, categoria, tag, localização, nome do responsável. Simplesmente separe suas palavras-chave por um espaço: 'Laptop lenovo 2020'.",
       },
       showSidebar: true,
       noScroll: true,
@@ -350,10 +350,10 @@ export default function ManageAssetsInKit() {
             updateItem(item);
           }}
           customEmptyStateContent={{
-            title: "You haven't added any assets yet.",
-            text: "What are you waiting for? Create your first asset now!",
+            title: "Você ainda não adicionou nenhum ativo.",
+            text: "O que você está esperando? Crie seu primeiro ativo agora!",
             newButtonRoute: "/assets/new",
-            newButtonContent: "New asset",
+            newButtonContent: "Novo ativo",
           }}
           className="-mx-5 flex h-full flex-col justify-start border-0"
           bulkActions={<> </>}

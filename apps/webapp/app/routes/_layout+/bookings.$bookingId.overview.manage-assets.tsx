@@ -150,8 +150,8 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     });
 
     const modelName = {
-      singular: "asset",
-      plural: "assets",
+      singular: "ativo",
+      plural: "ativos",
     };
 
     const booking = await getBooking({
@@ -200,10 +200,10 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
         title: `Add assets for '${booking?.name}'`,
         subHeading: "Fill up the booking with the assets of your choice",
       },
-      searchFieldLabel: "Search assets",
+      searchFieldLabel: "Buscar ativos",
       searchFieldTooltip: {
-        title: "Search your asset database",
-        text: "Search assets based on asset name or description, category, tag, location, custodian name. Simply separate your keywords by a space: 'Laptop lenovo 2020'.",
+        title: "Buscar seu banco de dados de ativos",
+        text: "Buscar ativos com base no nome ou descrição do ativo, categoria, tag, localização, nome do responsável. Simplesmente separe suas palavras-chave por um espaço: 'Laptop lenovo 2020'.",
       },
       showSidebar: true,
       noScroll: true,
@@ -670,10 +670,10 @@ export default function AddAssetsToNewBooking() {
           }}
           emptyStateClassName="py-10"
           customEmptyStateContent={{
-            title: "You haven't added any assets yet.",
-            text: "What are you waiting for? Create your first asset now!",
+            title: "Você ainda não adicionou nenhum ativo.",
+            text: "O que você está esperando? Crie seu primeiro ativo agora!",
             newButtonRoute: "/assets/new",
-            newButtonContent: "New asset",
+            newButtonContent: "Novo ativo",
           }}
           bulkActions={<> </>}
           disableSelectAllItems

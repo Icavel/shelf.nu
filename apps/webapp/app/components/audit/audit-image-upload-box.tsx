@@ -61,7 +61,11 @@ function UploadedImageBox({
 }: UploadedImageBoxProps) {
   return (
     <div className="group relative size-24 shrink-0 overflow-hidden rounded-lg border-2 border-gray-200">
-      <img src={previewUrl} alt="Audit" className="size-full object-cover" />
+      <img
+        src={previewUrl}
+        alt="Auditoria"
+        className="size-full object-cover"
+      />
       {!disabled && (
         <button
           type="button"
@@ -393,7 +397,7 @@ export function AuditImageUploadSection({
             <ImageWithPreview
               imageUrl={image.imageUrl}
               thumbnailUrl={image.thumbnailUrl || image.imageUrl}
-              alt="Audit image"
+              alt="Imagem da auditoria"
               withPreview
               disablePortal
               className="size-24 rounded-lg border-2 border-gray-200"
@@ -401,7 +405,7 @@ export function AuditImageUploadSection({
                 id: img.id,
                 imageUrl: img.imageUrl,
                 thumbnailUrl: img.thumbnailUrl || img.imageUrl,
-                alt: "Audit image",
+                alt: "Imagem da auditoria",
               }))}
               currentImageId={image.id}
             />

@@ -61,14 +61,14 @@ export interface TimeframePickerProps {
 
 /** Preset button configuration */
 const PRESETS: { id: TimeframePreset; label: string; shortLabel: string }[] = [
-  { id: "today", label: "Today", shortLabel: "Today" },
-  { id: "last_7d", label: "Last 7 days", shortLabel: "7d" },
-  { id: "last_30d", label: "Last 30 days", shortLabel: "30d" },
-  { id: "last_90d", label: "Last 90 days", shortLabel: "90d" },
-  { id: "this_month", label: "This month", shortLabel: "Month" },
-  { id: "this_quarter", label: "This quarter", shortLabel: "Qtr" },
-  { id: "this_year", label: "This year", shortLabel: "Year" },
-  { id: "all_time", label: "All time", shortLabel: "All" },
+  { id: "today", label: "Hoje", shortLabel: "Hoje" },
+  { id: "last_7d", label: "Últimos 7 dias", shortLabel: "7d" },
+  { id: "last_30d", label: "Últimos 30 dias", shortLabel: "30d" },
+  { id: "last_90d", label: "Últimos 90 dias", shortLabel: "90d" },
+  { id: "this_month", label: "Este mês", shortLabel: "Mês" },
+  { id: "this_quarter", label: "Este trimestre", shortLabel: "Trim" },
+  { id: "this_year", label: "Este ano", shortLabel: "Ano" },
+  { id: "all_time", label: "Todo o tempo", shortLabel: "Todos" },
 ];
 
 /**
@@ -190,7 +190,7 @@ export function TimeframePicker({
             aria-expanded={customOpen}
           >
             <CalendarIcon className="size-3.5" />
-            <span>{isCustomActive ? value.label : "Custom"}</span>
+            <span>{isCustomActive ? value.label : "Personalizado"}</span>
             <ChevronDown
               className={tw(
                 "size-3 transition-transform",
@@ -211,7 +211,7 @@ export function TimeframePicker({
           >
             <div className="space-y-4">
               <div className="text-sm font-medium text-gray-900">
-                Select date range
+                Selecionar intervalo de datas
               </div>
 
               <div>
@@ -256,7 +256,7 @@ export function TimeframePicker({
                         "hover:text-gray-700 focus:outline-none focus-visible:text-gray-700"
                       )}
                     >
-                      Clear
+                      Limpar
                     </button>
                   )}
                   <div className="text-xs text-gray-500">
@@ -277,7 +277,7 @@ export function TimeframePicker({
                       "hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     )}
                   >
-                    Cancel
+                    Cancelar
                   </button>
                   <button
                     type="button"
@@ -289,7 +289,7 @@ export function TimeframePicker({
                       "disabled:cursor-not-allowed disabled:opacity-50"
                     )}
                   >
-                    Apply
+                    Aplicar
                   </button>
                 </div>
               </div>

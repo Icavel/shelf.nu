@@ -64,8 +64,8 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     };
 
     const modelName = {
-      singular: "qr",
-      plural: "qrs",
+      singular: "QR",
+      plural: "QRs",
     };
 
     return payload({

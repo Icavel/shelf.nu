@@ -72,11 +72,11 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     const totalPages = Math.ceil(totalCategories / perPage);
 
     const header: HeaderData = {
-      title: "Categories",
+      title: "Categorias",
     };
     const modelName = {
-      singular: "category",
-      plural: "categories",
+      singular: "categoria",
+      plural: "categorias",
     };
 
     return data(
@@ -130,8 +130,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
     await deleteCategory({ id, organizationId });
 
     sendNotification({
-      title: "Category deleted",
-      message: "Your category has been deleted successfully",
+      title: "Categoria excluída",
+      message: "Sua categoria foi excluída com sucesso",
       icon: { name: "trash", variant: "error" },
       senderId: userId,
     });
@@ -144,7 +144,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
 }
 
 export const handle = {
-  breadcrumb: () => <Link to="/categories">Categories</Link>,
+  breadcrumb: () => <Link to="/categories">Categorias</Link>,
 };
 export const ErrorBoundary = () => <ErrorContent />;
 
@@ -157,10 +157,10 @@ export default function CategoriesPage() {
         <Button
           to="new"
           role="link"
-          aria-label={`new category`}
+          aria-label={`nova categoria`}
           data-test-id="createNewCategory"
         >
-          New category
+          Nova categoria
         </Button>
       </Header>
       <ListContentWrapper>
@@ -171,17 +171,17 @@ export default function CategoriesPage() {
             isBaseOrSelfService ? undefined : <BulkActionsDropdown />
           }
           customEmptyStateContent={{
-            title: "No categories yet",
-            text: "Categories help you organize assets by type. Create categories to group and filter your inventory.",
+            title: "Nenhuma categoria ainda",
+            text: "Categorias ajudam você a organizar ativos por tipo. Crie categorias para agrupar e filtrar seu inventário.",
             newButtonRoute: "/categories/new",
-            newButtonContent: "Create your first category",
+            newButtonContent: "Crie sua primeira categoria",
           }}
           ItemComponent={CategoryItem}
           headerChildren={
             <>
-              <Th>Description</Th>
-              <Th>Assets</Th>
-              <Th>Actions</Th>
+              <Th>Descrição</Th>
+              <Th>Ativos</Th>
+              <Th>Ações</Th>
             </>
           }
         />

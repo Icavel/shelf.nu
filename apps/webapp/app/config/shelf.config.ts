@@ -21,7 +21,7 @@ export const config: Config = {
     fullLogo: "/static/images/icavel.png",
     symbol: "/static/images/icavel.png",
   },
-  faviconPath: "/static/favicon.ico",
+  faviconPath: "/static/images/icavel.png",
   emailPrimaryColor: "#001E50",
   showHowDidYouFindUs: SHOW_HOW_DID_YOU_FIND_US || false,
   collectBusinessIntel:
